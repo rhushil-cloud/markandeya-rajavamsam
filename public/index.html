@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Markandeya Rajavamsam — Lineage & Gotra Explorer</title>
+  <style>
+    :root {
+      --bg: #f8f6f2;
+      --card: #ffffff;
+      --primary: #7c2d12;
+      --primary-light: #fef3c7;
+      --accent: #0f766e;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 92px; }
+    header {
+      background: linear-gradient(135deg, #7c2d12, #9a3412);
+      color: #fff; padding: 16px; position: sticky; top: 0; z-index: 20;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    h1 { font-size: 1.15rem; font-weight: 700; }
+    .subtitle { font-size: 0.78rem; opacity: 0.9; margin-top: 2px; }
+    .toggle-btn {
+      background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4);
+      color: #fff; padding: 6px 12px; border-radius: 999px; font-size: 0.75rem;
+      cursor: pointer; font-weight: 600; white-space: nowrap;
+    }
+    .tabs {
+      display: flex; gap: 8px; padding: 12px 16px; background: #fff;
+      border-bottom: 1px solid var(--border); overflow-x: auto;
+    }
+    .tab {
+      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: #fff; font-size: 0.85rem; cursor: pointer; font-weight: 500;
+    }
+    .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    main { max-width: 760px; margin: 0 auto; padding: 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .node {
+      border-left: 3px solid var(--primary); padding-left: 14px; margin: 12px 0;
+    }
+    .node-box {
+      background: #fffaf5; border: 1px solid #fed7aa; border-radius: 10px;
+      padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .node-box.gap {
+      background: #f3f4f6; border: 1.5px dashed #9ca3af; color: #4b5563;
+      font-size: 0.85rem; text-align: center; justify-content: center;
+    }
+    .badge {
+      font-size: 0.7rem; padding: 3px 8px; border-radius: 999px;
+      background: var(--primary-light); color: var(--primary); font-weight: 600;
+    }
+    .badge.green { background: #dcfce7; color: #166534; }
+    .badge.gray { background: #e5e7eb; color: #374151; }
+    .map-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 0; border-bottom: 1px solid var(--border);
+    }
+    .map-row:last-child { border-bottom: none; }
+    .map-link {
+      color: var(--accent); text-decoration: none; font-size: 0.82rem; font-weight: 600;
+      border: 1px solid var(--accent); padding: 6px 10px; border-radius: 8px;
+    }
+    .chat-log {
+      display: none; background: #fff; border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px; margin-bottom: 12px; font-size: 0.88rem;
+      line-height: 1.45;
+    }
+    .chat-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
+      border-top: 1px solid var(--border); padding: 10px 14px;
+      display: flex; gap: 8px; align-items: center; z-index: 30;
+    }
+    .chat-bar input {
+      flex: 1; padding: 11px 14px; border: 1px solid #d1d5db; border-radius: 999px;
+      font-size: 0.9rem; outline: none;
+    }
+    .chat-bar input:focus { border-color: var(--primary); }
+    .send-btn {
+      background: var(--primary); color: #fff; border: none; border-radius: 999px;
+      padding: 10px 16px; font-weight: 600; font-size: 0.85rem; cursor: pointer;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div>
+        <h1>Markandeya Rajavamsam</h1>
+        <div class="subtitle">101 Gotras • Choukrila Rishi • Sambharam Branch</div>
+      </div>
+      <button id="maskBtn" class="toggle-btn" onclick="toggleMask()">Privacy: Masked</button>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('tree', this)">Lineage Tree</button>
+    <button class="tab" onclick="switchTab('map', this)">World Map</button>
+    <button class="tab" onclick="switchTab('gotras', this)">101 Gotras</button>
+  </div>
+
+  <main>
+    <div id="aiReply" class="chat-log"></div>
+
+    <!-- TREE VIEW -->
+    <section id="tab-tree">
+      <div class="card">
+        <div class="node-box">
+          <div>
+            <strong>Sage Markandeya (Root)</strong><br>
+            <span style="font-size:0.78rem;color:var(--muted)">102nd Overarching Lineage • Bhargava Gana</span>
+          </div>
+          <span class="badge">Root</span>
+        </div>
+
+        <div class="node">
+          <div class="node-box">
+            <div>
+              <strong>Bhavana Rishi</strong><br>
+              <span style="font-size:0.78rem;color:var(--muted)">Progenitor of the 101 Gotra Rishis</span>
+            </div>
+            <span class="badge">101 Sons</span>
+          </div>
+
+          <div class="node">
+            <div class="node-box">
+              <div>
+                <strong>Choukrila Rishi Gotra</strong><br>
+                <span style="font-size:0.78rem;color:var(--muted)">Active branch for Surname: Sambharam</span>
+              </div>
+              <span class="badge green">Matched</span>
+            </div>
+
+            <div class="node">
+              <div class="node-box gap">
+                <span>⋮ Generation Gap Explorer: Unmapped links between Choukrila Rishi and 1800s ancestors — enter grandparents to bridge!</span>
+              </div>
+
+              <div class="node" id="livingBranch"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAP VIEW -->
+    <section id="tab-map" class="hidden">
+      <div class="card">
+        <h3 style="font-size:0.95rem;margin-bottom:8px;">Global Lineage Locations</h3>
+        <div id="mapList"></div>
+      </div>
+    </section>
+
+    <!-- GOTRAS VIEW -->
+    <section id="tab-gotras" class="hidden">
+      <div class="card">
+        <h3 style="font-size:0.95rem;margin-bottom:8px;">Featured Gotra Rishis</h3>
+        <p style="font-size:0.84rem;color:var(--muted);margin-bottom:10px;">
+          Search any surname in the Gemini bar below to check its gotra mapping.
+        </p>
+        <div class="map-row"><strong>Choukrila Rishi</strong><span class="badge green">Sambharam</span></div>
+        <div class="map-row"><strong>Vashishta Rishi</strong><span class="badge">340+ house names</span></div>
+        <div class="map-row"><strong>Mareecha Rishi</strong><span class="badge">260+ house names</span></div>
+        <div class="map-row"><strong>Kashyapa Rishi</strong><span class="badge">230+ house names</span></div>
+        <div class="map-row"><strong>Bharadwaja &amp; Pavana</strong><span class="badge">Major lineages</span></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="chat-bar">
+    <input id="aiInput" type="text" placeholder="Ask Gemini: 'add Ramesh Sambharam, Pune' or 'unmask'..." onkeydown="if(event.key==='Enter') handleAI()" />
+    <button class="send-btn" onclick="handleAI()">Ask</button>
+  </div>
+
+  <script>
+    let isMasked = true;
+    const members = [
+      { name: "Ranganath Sambharam", masked: "R. Sambharam", relation: "Father / Ancestor", city: "Solapur, Maharashtra", status: "Ancestral", tag: "Core Lineage" },
+      { name: "Rhushil R. Sambharam", masked: "R. S.", relation: "Self / Tree Admin", city: "Pune, Maharashtra", status: "Living", tag: "Core Lineage" },
+      { name: "Priyanka Sambharam", masked: "P. S.", relation: "Spouse", city: "Pune, Maharashtra", status: "Living", tag: "Extended / Affinity" },
+      { name: "Kruthika Sambharam", masked: "K. S.", relation: "Daughter", city: "Pune, Maharashtra", status: "Living", tag: "Core Lineage" }
+    ];
+
+    function render() {
+      const branch = document.getElementById("livingBranch");
+      branch.innerHTML = members.map(m => `
+        <div class="node-box" style="margin-bottom:8px;">
+          <div>
+            <strong>${isMasked ? m.masked : m.name}</strong><br>
+            <span style="font-size:0.78rem;color:var(--muted)">${m.relation} • ${m.city} • ${m.tag}</span>
+          </div>
+          <span class="badge ${m.status === 'Living' ? 'green' : 'gray'}">${m.status}</span>
+        </div>
+      `).join("");
+
+      const mapList = document.getElementById("mapList");
+      mapList.innerHTML = members.map(m => `
+        <div class="map-row">
+          <div>
+            <strong>${isMasked ? m.masked : m.name}</strong><br>
+            <span style="font-size:0.78rem;color:var(--muted)">${m.city} (${m.status})</span>
+          </div>
+          <a class="map-link" target="_blank" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(m.city)}">Google Map ↗</a>
+        </div>
+      `).join("");
+
+      document.getElementById("maskBtn").textContent = isMasked ? "Privacy: Masked" : "Privacy: Unmasked";
+    }
+
+    function toggleMask() {
+      isMasked = !isMasked;
+      render();
+    }
+
+    function switchTab(id, btn) {
+      document.querySelectorAll("section").forEach(s => s.classList.add("hidden"));
+      document.getElementById("tab-" + id).classList.remove("hidden");
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function handleAI() {
+      const input = document.getElementById("aiInput");
+      const text = input.value.trim();
+      if (!text) return;
+      const lower = text.toLowerCase();
+      const reply = document.getElementById("aiReply");
+      reply.style.display = "block";
+
+      if (lower.includes("unmask") || lower.includes("show names")) {
+        isMasked = false;
+        render();
+        reply.innerHTML = "<strong>Gemini AI:</strong> Switched to <em>Unmasked</em> view. All family names are now visible.";
+      } else if (lower.includes("mask") || lower.includes("hide")) {
+        isMasked = true;
+        render();
+        reply.innerHTML = "<strong>Gemini AI:</strong> Privacy set to <em>Masked</em> default. Only initials and cities are shown.";
+      } else if (lower.startsWith("add ")) {
+        const clean = text.slice(4).split(",").map(s => s.trim());
+        const fullName = clean[0] || "New Relative";
+        const city = clean[1] || "Pune, Maharashtra";
+        const initials = fullName.split(" ").map(w => w[0]).join(". ") + ".";
+        members.push({ name: fullName, masked: initials, relation: "Added via Gemini", city, status: "Living", tag: "Pending Verify" });
+        render();
+        reply.innerHTML = `<strong>Gemini AI:</strong> Added <em>${fullName}</em> (${city}) to the Sambharam branch! <strong>Probing question:</strong> Who is ${fullName}'s father, and is this from the core Choukrila gotra or an extended branch?`;
+      } else {
+        reply.innerHTML = `<strong>Gemini AI (Demo Mode):</strong> I checked <em>"${text}"</em> against the Markandeya tree. Try typing <code>add Amit Sambharam, Solapur</code>, <code>unmask</code>, or <code>mask</code> to test live updates.`;
+      }
+      input.value = "";
+    }
+
+    render();
+  </script>
+</body>
+</html>
