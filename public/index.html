@@ -3,159 +3,139 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Markandeya Rajavamsam — Family View</title>
+  <title>Markandeya Rajavamsam — Heritage Lineage Canvas</title>
   <style>
     :root {
-      --bg: #f6f7f9; --card: #ffffff; --primary: #7c2d12; --gold: #b45309;
-      --male: #0284c7; --female: #e11d48; --line: #94a3b8; --text: #1e293b;
-      --muted: #64748b; --border: #e2e8f0;
+      --bg: #f5efe6; --surface: #fffdf9; --ink: #291d14; --muted: #6e5a4b;
+      --brass: #b45309; --maroon: #7c2d12; --sage: #15803d; --slate: #64748b;
+      --border: #e3d5c1; --male: #1d4ed8; --female: #be185d;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body {
-      background: var(--bg); color: var(--text); overflow: hidden; height: 100vh;
-      display: flex; flex-direction: column; position: relative;
-    }
+    body { background: var(--bg); color: var(--ink); overflow: hidden; height: 100vh; display: flex; flex-direction: column; position: relative; }
     body::before {
-      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.06;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cpath fill='%23b45309' d='M200 35C145 110 95 175 95 245a105 105 0 0 0 210 0c0-70-50-135-105-210zm0 85v235m0-155-55-45m55 85 65-55m-65 15-45 35'/%3E%3C/svg%3E");
-      background-repeat: no-repeat; background-position: center; background-size: 460px;
+      content: ""; position: fixed; inset: 0; pointer-events: none; opacity: 0.06; z-index: 0;
+      background-image: radial-gradient(circle at 50% 35%, #b45309 0, transparent 58%);
     }
     header {
-      background: #fff; border-bottom: 1px solid var(--border); padding: 10px 16px;
+      background: linear-gradient(90deg, #4a190c, #7c2d12); color: #fff; padding: 10px 16px;
       display: flex; justify-content: space-between; align-items: center; gap: 10px; z-index: 30; flex-wrap: wrap;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-badge { background: linear-gradient(135deg, #7c2d12, #b45309); color: #fff; font-weight: 700; font-size: 0.8rem; padding: 6px 10px; border-radius: 8px; }
-    h1 { font-size: 1rem; font-weight: 700; }
-    .meta { font-size: 0.75rem; color: var(--muted); }
-    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .search-input { padding: 6px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.82rem; width: 170px; background: #f8fafc; }
-    .btn { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-size: 0.8rem; font-weight: 600; cursor: pointer; color: var(--text); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
-    .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .brand h1 { font-size: 1rem; letter-spacing: 0.02em; }
+    .meta { font-size: 0.74rem; opacity: 0.88; }
+    .controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .search-input { padding: 6px 12px; border-radius: 999px; border: none; font-size: 0.82rem; width: 170px; background: #fffdf9; color: var(--ink); }
+    .btn { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: #fffdf9; color: var(--ink); font-size: 0.78rem; font-weight: 600; cursor: pointer; text-decoration: none; }
+    .btn.primary { background: var(--brass); color: #fff; border-color: var(--brass); }
     .subbar {
-      background: #fffbeb; border-bottom: 1px solid #fde68a; padding: 6px 16px;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.76rem; color: #78350f; z-index: 25; flex-wrap: wrap;
+      background: #efe5d5; border-bottom: 1px solid var(--border); padding: 6px 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.76rem; z-index: 25; flex-wrap: wrap;
     }
-    .rishi-pills { display: flex; gap: 6px; flex-wrap: wrap; }
-    .pill { background: #fff; border: 1px solid #fcd34d; padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; cursor: pointer; }
-    .stage-wrap { flex: 1; overflow: auto; position: relative; z-index: 10; padding: 28px 40px 120px; }
-    .stage { transform-origin: top center; transition: transform 0.14s ease; display: flex; flex-direction: column; align-items: center; min-width: max-content; }
-    .gen-row { display: flex; justify-content: center; align-items: flex-start; gap: 36px; position: relative; }
-    .couple-cluster { display: flex; flex-direction: column; align-items: center; position: relative; }
-    .couple-cards { display: flex; align-items: stretch; position: relative; }
-    .ring-badge {
-      position: absolute; top: -11px; left: 50%; transform: translateX(-50%); background: #fef3c7; border: 1.5px solid #f59e0b; color: #92400e;
-      width: 22px; height: 22px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; z-index: 4;
+    .pill { background: #fffdf9; border: 1px solid #d6b992; padding: 3px 10px; border-radius: 999px; cursor: pointer; font-size: 0.72rem; }
+    .stage-wrap { flex: 1; overflow: auto; padding: 24px 36px 110px; position: relative; z-index: 10; }
+    .stage { transform-origin: top center; transition: transform 0.14s ease; display: flex; flex-direction: column; align-items: center; gap: 18px; min-width: max-content; }
+    .band { width: 100%; border-top: 1px dashed #d6b992; padding-top: 14px; display: flex; flex-direction: column; align-items: center; }
+    .band-label { align-self: flex-start; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; margin-bottom: 8px; }
+    .row { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
+    .card {
+      width: 176px; background: var(--surface); border: 1.5px solid var(--male); border-radius: 14px;
+      padding: 10px; position: relative; box-shadow: 0 4px 12px rgba(74,25,12,0.06);
     }
-    .person-card {
-      width: 152px; background: var(--card); border: 1.5px solid var(--male); border-radius: 8px; padding: 8px;
-      display: flex; align-items: center; gap: 8px; position: relative; box-shadow: 0 2px 6px rgba(15,23,42,0.06);
-    }
-    .person-card.female { border-color: var(--female); }
-    .person-card.you { box-shadow: 0 0 0 2.5px #f59e0b; background: #fffdf5; }
-    .avatar { width: 38px; height: 38px; border-radius: 6px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; color: var(--muted); flex-shrink: 0; overflow: hidden; }
+    .card.female { border-color: var(--female); }
+    .card.you { outline: 2.5px solid var(--brass); background: #fff8eb; }
+    .card.stub { border-style: dashed; opacity: 0.92; }
+    .card-top { display: flex; gap: 8px; align-items: center; }
+    .avatar { width: 38px; height: 38px; border-radius: 999px; background: #f3e8d8; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.75rem; color: var(--maroon); overflow: hidden; flex-shrink: 0; }
     .avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .p-info { min-width: 0; flex: 1; }
-    .p-name { font-size: 0.76rem; font-weight: 700; line-height: 1.2; word-break: break-word; }
-    .p-years { font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
-    .p-tag { display: inline-block; margin-top: 3px; font-size: 0.62rem; font-weight: 700; padding: 1px 5px; border-radius: 4px; background: #fef3c7; color: #92400e; }
-    .edit-ico { position: absolute; right: 5px; bottom: 4px; font-size: 0.74rem; color: var(--primary); cursor: pointer; background: #fff7ed; border: 1px solid #fed7aa; border-radius: 4px; padding: 0 4px; }
-    .plus-btn { margin-top: -1px; width: 24px; height: 18px; border-radius: 0 0 7px 7px; border: 1px solid var(--line); border-top: none; background: #fff; color: var(--muted); font-size: 0.78rem; font-weight: 700; cursor: pointer; }
-    .v-stem { width: 2px; height: 22px; background: var(--line); }
-    .h-bar { height: 2px; background: var(--line); margin-bottom: 22px; align-self: stretch; }
-    .children-row { display: flex; gap: 22px; align-items: flex-start; }
-    .child-col { display: flex; flex-direction: column; align-items: center; }
-    .child-col::before { content: ""; width: 2px; height: 22px; background: var(--line); margin-top: -22px; }
-    .floating-zoom { position: fixed; right: 16px; bottom: 76px; z-index: 35; background: #fff; border: 1px solid var(--border); border-radius: 10px; display: flex; flex-direction: column; overflow: hidden; }
-    .floating-zoom button { width: 34px; height: 34px; border: none; background: #fff; cursor: pointer; font-size: 0.9rem; font-weight: 700; border-bottom: 1px solid var(--border); }
-    .drawer { display: none; position: fixed; left: 16px; bottom: 76px; max-width: 480px; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); z-index: 35; font-size: 0.82rem; }
-    .chat-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--border); padding: 10px 14px; display: flex; gap: 8px; z-index: 40; }
-    .chat-bar input { flex: 1; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; font-size: 0.88rem; }
+    .name { font-size: 0.8rem; font-weight: 700; line-height: 1.2; }
+    .sub { font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
+    .status-chip { display: inline-block; margin-top: 6px; font-size: 0.64rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
+    .alive { background: #dcfce7; color: var(--sage); }
+    .deceased { background: #e2e8f0; color: #334155; }
+    .edit-btn { position: absolute; right: 8px; bottom: 8px; border: 1px solid var(--border); background: #fff; border-radius: 999px; padding: 2px 7px; font-size: 0.7rem; cursor: pointer; }
+    .drawer { display: none; position: fixed; left: 16px; bottom: 74px; max-width: 520px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px; box-shadow: 0 10px 28px rgba(0,0,0,0.14); z-index: 40; font-size: 0.82rem; }
+    .floating-zoom { position: fixed; right: 16px; bottom: 74px; z-index: 35; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+    .floating-zoom button { width: 34px; height: 34px; border: none; background: transparent; cursor: pointer; font-weight: 700; border-bottom: 1px solid var(--border); }
+    .chat-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 1px solid var(--border); padding: 10px 14px; display: flex; gap: 8px; z-index: 45; }
+    .chat-bar input { flex: 1; padding: 10px 14px; border: 1px solid var(--border); border-radius: 999px; font-size: 0.88rem; }
 
-    /* Edit Profile Modal */
-    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 60; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(41,29,20,0.55); z-index: 70; align-items: center; justify-content: center; padding: 16px; }
     .modal-backdrop.open { display: flex; }
-    .modal { width: 100%; max-width: 720px; max-height: 90vh; overflow: auto; background: #fff; border-radius: 14px; box-shadow: 0 20px 50px rgba(0,0,0,0.25); }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--border); background: #fffaf5; }
-    .modal-body { display: grid; grid-template-columns: 175px 1fr; min-height: 360px; }
+    .modal { width: 100%; max-width: 720px; max-height: 90vh; overflow: auto; background: var(--surface); border-radius: 18px; border: 1px solid var(--border); }
+    .modal-head { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; background: #f8f1e6; }
+    .modal-body { display: grid; grid-template-columns: 170px 1fr; }
     @media (max-width: 640px) { .modal-body { grid-template-columns: 1fr; } }
-    .modal-nav { border-right: 1px solid var(--border); padding: 10px; display: flex; flex-direction: column; gap: 4px; background: #f8fafc; }
-    .nav-item { text-align: left; padding: 8px 10px; border-radius: 8px; border: none; background: transparent; font-size: 0.82rem; cursor: pointer; color: var(--text); font-weight: 500; }
-    .nav-item.active { background: #fef3c7; color: var(--primary); font-weight: 700; }
+    .modal-nav { padding: 10px; border-right: 1px solid var(--border); display: flex; flex-direction: column; gap: 4px; background: #faf5ed; }
+    .nav-item { text-align: left; padding: 8px 10px; border-radius: 10px; border: none; background: transparent; font-size: 0.82rem; cursor: pointer; }
+    .nav-item.active { background: #fde68a; font-weight: 700; color: var(--maroon); }
     .modal-form { padding: 16px 18px; }
-    .ai-prompt-box { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; font-size: 0.8rem; color: #78350f; }
+    .ai-box { background: #fff8eb; border: 1px solid #f59e0b; border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 0.8rem; color: #78350f; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
     @media (max-width: 520px) { .grid-2 { grid-template-columns: 1fr; } }
-    label { display: block; font-size: 0.74rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
-    .field { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.84rem; }
-    .photo-row { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
-    .photo-preview { width: 68px; height: 68px; border-radius: 10px; border: 1px solid var(--border); background: #f1f5f9; display: flex; align-items: center; justify-content: center; overflow: hidden; font-weight: 700; color: var(--muted); }
-    .photo-preview img { width: 100%; height: 100%; object-fit: cover; }
-    .modal-foot { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; border-top: 1px solid var(--border); background: #f8fafc; flex-wrap: wrap; gap: 8px; }
+    label { display: block; font-size: 0.74rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .field { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.84rem; background: #fff; }
+    .modal-foot { padding: 12px 18px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; background: #f8f1e6; }
   </style>
 </head>
 <body>
   <header>
     <div class="brand">
-      <div class="brand-badge">Family View</div>
-      <div>
-        <h1>Markandeya Rajavamsam</h1>
-        <div class="meta" id="statusMeta">Sambharam Tree • 67 loaded • Initializing...</div>
-      </div>
+      <h1>Markandeya Rajavamsam</h1>
+      <div class="meta" id="statusMeta">Heritage Canvas • Connecting Firestore...</div>
     </div>
     <div class="controls">
-      <input id="searchBox" class="search-input" type="text" placeholder="Find a person..." />
+      <input id="searchBox" class="search-input" type="text" placeholder="Search member or city..." />
       <button id="maskBtn" class="btn" type="button">Privacy: Masked</button>
       <button id="authBtn" class="btn primary" type="button">Sign In</button>
     </div>
   </header>
+
   <div class="subbar">
-    <div class="rishi-pills">
-      <span class="pill" data-rishi="markandeya">Markandeya &amp; Marudmati (Root)</span>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <span class="pill" data-rishi="markandeya">Markandeya &amp; Marudmati</span>
       <span class="pill" data-rishi="bhavana">Bhavana Rishi (101 Gotras)</span>
       <span class="pill" data-rishi="choukrila">Choukrila → Sambharam</span>
     </div>
     <span id="userLabel">Viewing as Guest</span>
   </div>
-  <div class="stage-wrap" id="stageWrap"><div class="stage" id="stage"></div></div>
+
+  <div class="stage-wrap"><div class="stage" id="stage"></div></div>
   <div class="drawer" id="drawer"></div>
+
   <div class="floating-zoom">
     <button id="zoomIn" type="button">+</button>
     <button id="zoomOut" type="button">−</button>
     <button id="zoomReset" type="button">100%</button>
   </div>
+
   <form class="chat-bar" id="cmdForm">
-    <input id="cmdInput" type="text" placeholder="Add: 'add Ramesh Sambharam, 1955, Pune' or 'unmask'..." />
+    <input id="cmdInput" type="text" placeholder="Try: 'add Ramesh Sambharam, 1955, Pune, living' or 'unmask'..." />
     <button class="btn primary" type="submit">Apply</button>
   </form>
 
   <!-- Edit Profile Modal -->
   <div class="modal-backdrop" id="editModal">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal" role="dialog" aria-modal="true">
       <div class="modal-head">
         <div>
-          <strong id="modalTitle">Edit Profile</strong>
-          <div class="meta" id="modalSub">Essentials, Family, Social Photo Links &amp; AI Prompts</div>
+          <strong id="modalTitle">Edit Lineage Record</strong>
+          <div class="meta" id="modalSub" style="color:var(--muted);">Living status, upward parent nodes &amp; sibling branches</div>
         </div>
         <button class="btn" type="button" id="closeModal">✕</button>
       </div>
       <div class="modal-body">
         <div class="modal-nav">
-          <button class="nav-item active" data-sec="essentials" type="button">Essentials</button>
-          <button class="nav-item" data-sec="family" type="button">Family &amp; Gotra</button>
-          <button class="nav-item" data-sec="social" type="button">Photo &amp; Social Links</button>
-          <button class="nav-item" data-sec="notes" type="button">Work &amp; Bio</button>
+          <button class="nav-item active" data-sec="essentials" type="button">Essentials &amp; Status</button>
+          <button class="nav-item" data-sec="family" type="button">Parents &amp; Siblings</button>
+          <button class="nav-item" data-sec="social" type="button">Photo &amp; Socials</button>
+          <button class="nav-item" data-sec="notes" type="button">Work &amp; Tithi</button>
         </div>
         <form class="modal-form" id="editForm">
-          <div class="ai-prompt-box" id="aiQuestionBox"></div>
+          <div class="ai-box" id="aiQuestionBox"></div>
 
           <div data-panel="essentials">
-            <div class="photo-row">
-              <div class="photo-preview" id="modalAvatar">RS</div>
-              <div style="flex:1;">
-                <label for="fPhotoFile">Upload Photo (Device / Camera)</label>
-                <input class="field" id="fPhotoFile" type="file" accept="image/*" />
-              </div>
+            <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px;">
+              <div class="avatar" id="modalAvatar" style="width:58px;height:58px;">MR</div>
+              <div style="flex:1;"><label>Upload Photo</label><input class="field" id="fPhotoFile" type="file" accept="image/*" /></div>
             </div>
             <div class="grid-2">
               <div><label>First &amp; Middle Name</label><input class="field" id="fFirst" type="text" /></div>
@@ -163,62 +143,64 @@
             </div>
             <div class="grid-2">
               <div><label>Gender</label>
-                <select class="field" id="fSex">
-                  <option value="m">Male</option>
-                  <option value="f">Female</option>
+                <select class="field" id="fSex"><option value="m">Male</option><option value="f">Female</option></select>
+              </div>
+              <div><label>Living Status</label>
+                <select class="field" id="fAlive">
+                  <option value="living">Living</option>
+                  <option value="deceased">Deceased</option>
                 </select>
               </div>
-              <div><label>Years / Tithi Note</label><input class="field" id="fYears" type="text" placeholder="e.g. 1982– or Kartik Shukla" /></div>
             </div>
             <div class="grid-2">
+              <div><label>Years / Lifespan</label><input class="field" id="fYears" type="text" placeholder="e.g. 1982– or 1912–1955" /></div>
               <div><label>Birthplace</label><input class="field" id="fCity" type="text" /></div>
-              <div><label>Direct Photo URL (optional)</label><input class="field" id="fPhotoUrl" type="url" placeholder="https://..." /></div>
             </div>
           </div>
 
           <div data-panel="family" style="display:none;">
             <div class="grid-2">
-              <div><label>Gotra</label><input class="field" id="fGotra" type="text" value="Choukrila" /></div>
-              <div><label>Father's Name</label><input class="field" id="fFather" type="text" /></div>
+              <div><label>Father's Name (Creates Node Above)</label><input class="field" id="fFather" type="text" placeholder="e.g. Venkappa Sambharam" /></div>
+              <div><label>Mother's Name (Creates Node Above)</label><input class="field" id="fMother" type="text" placeholder="e.g. Irava" /></div>
             </div>
             <div class="grid-2">
-              <div><label>Mother's Name</label><input class="field" id="fMother" type="text" /></div>
+              <div><label>Number of Brothers (Scaffolds Branch)</label><input class="field" id="fBrothers" type="number" min="0" max="15" value="0" /></div>
+              <div><label>Number of Sisters (Scaffolds Branch)</label><input class="field" id="fSisters" type="number" min="0" max="15" value="0" /></div>
+            </div>
+            <div class="grid-2">
+              <div><label>Gotra</label><input class="field" id="fGotra" type="text" value="Choukrila" /></div>
               <div><label>Spouse Name</label><input class="field" id="fSpouse" type="text" /></div>
             </div>
           </div>
 
           <div data-panel="social" style="display:none;">
-            <p class="meta" style="margin-bottom:10px;">
-              Paste profile links to open them quickly and capture/upload a verified portrait (direct social scraping is blocked by browsers).
-            </p>
             <div class="grid-2">
-              <div>
-                <label>LinkedIn Profile URL</label>
-                <input class="field" id="fLinkedin" type="url" placeholder="https://www.linkedin.com/in/..." />
-                <div style="margin-top:6px;"><a class="btn" id="openLinkedin" target="_blank" rel="noopener">Open LinkedIn ↗</a></div>
-              </div>
-              <div>
-                <label>Facebook Profile URL</label>
-                <input class="field" id="fFacebook" type="url" placeholder="https://www.facebook.com/..." />
-                <div style="margin-top:6px;"><a class="btn" id="openFacebook" target="_blank" rel="noopener">Open Facebook ↗</a></div>
+              <div><label>Direct Photo URL</label><input class="field" id="fPhotoUrl" type="url" placeholder="https://..." /></div>
+              <div><label>LinkedIn URL</label><input class="field" id="fLinkedin" type="url" placeholder="https://linkedin.com/in/..." /></div>
+            </div>
+            <div class="grid-2">
+              <div><label>Facebook URL</label><input class="field" id="fFacebook" type="url" placeholder="https://facebook.com/..." /></div>
+              <div style="display:flex;align-items:flex-end;gap:6px;">
+                <a class="btn" id="openLinkedin" target="_blank" rel="noopener">LinkedIn ↗</a>
+                <a class="btn" id="openFacebook" target="_blank" rel="noopener">Facebook ↗</a>
               </div>
             </div>
           </div>
 
           <div data-panel="notes" style="display:none;">
             <div class="grid-2">
-              <div><label>Occupation / Work</label><input class="field" id="fWork" type="text" /></div>
-              <div><label>Education</label><input class="field" id="fEdu" type="text" /></div>
+              <div><label>Occupation</label><input class="field" id="fWork" type="text" /></div>
+              <div><label>Birth Tithi / Epoch</label><input class="field" id="fTithi" type="text" placeholder="e.g. Kartik Shukla Ashtami" /></div>
             </div>
-            <div><label>Notes / Lineage Story</label><textarea class="field" id="fNotes" rows="3"></textarea></div>
+            <div><label>Notes</label><textarea class="field" id="fNotes" rows="3"></textarea></div>
           </div>
         </form>
       </div>
       <div class="modal-foot">
-        <span class="meta" id="modalSaveHint">Saves locally now; syncs to Firestore when signed in.</span>
+        <span class="meta" style="color:var(--muted);">Saving creates upward parent cards &amp; sibling stubs automatically.</span>
         <div style="display:flex;gap:8px;">
           <button class="btn" type="button" id="cancelModal">Cancel</button>
-          <button class="btn primary" type="button" id="saveModal">Save Profile</button>
+          <button class="btn primary" type="button" id="saveModal">Save &amp; Build Branches</button>
         </div>
       </div>
     </div>
@@ -235,8 +217,6 @@
       drawer.innerHTML = html + ' <button class="btn" style="margin-left:8px;" type="button" id="closeDrawer">Close</button>';
       document.getElementById("closeDrawer").onclick = () => { drawer.style.display = "none"; };
     };
-    window.addEventListener("error", (e) => showDrawer(`<strong>Runtime Error:</strong> ${e.message}`));
-    window.addEventListener("unhandledrejection", (e) => showDrawer(`<strong>Async Error:</strong> ${e.reason?.message || e.reason}`));
 
     const firebaseConfig = {
       apiKey: "AIzaSyBjx9dJKemDKQ8g3AtL9Sa0ixmI8ICA94I",
@@ -253,70 +233,57 @@
     const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
 
-    let isMasked = true, currentUser = null, zoom = 1, extraMembers = [], activeEditId = null, uploadedPhotoData = "";
-    const profileOverrides = JSON.parse(localStorage.getItem("mr_profile_overrides") || "{}");
-
-    const rishiInfo = {
-      markandeya: "<strong>Sage Markandeya &amp; Marudmati:</strong> Root Puranic lineage (Chiranjivi tradition; Agni Purana notes son Vedashiras).",
-      bhavana: "<strong>Bhavana Rishi:</strong> Progenitor mapping to the 101 Gotra Rishis.",
-      choukrila: "<strong>Choukrila Rishi:</strong> Active Gotra mapped to the Sambharam surname."
-    };
-
-    const baseTree = {
-      parents: [
-        { id: "gp1", name: "Ranga Sambharam", masked: "R. Sambharam", sex: "m", years: "1912–1955", city: "Solapur" },
-        { id: "gp2", name: "Rangava Sambharam", masked: "R. Sambharam", sex: "f", years: "1921–2004", city: "Solapur" }
-      ],
-      couple: [
-        { id: "p1", name: "Ranganath Sambharam", masked: "R. Sambharam", sex: "m", years: "1946–", city: "Solapur" },
-        { id: "p2", name: "Lata Sambharam", masked: "L. Sambharam", sex: "f", years: "1952–", city: "Pune" }
-      ],
-      children: [
-        {
-          couple: [{ id: "s1", name: "Vinita Gadi", masked: "V. Gadi", sex: "f", years: "1973–", city: "Pune" }, { id: "s1b", name: "Janardan Gadi", masked: "J. Gadi", sex: "m", years: "1967–", city: "Pune" }],
-          kids: [{ id: "k1", name: "Neeraj Gadi", masked: "N. Gadi", sex: "m", years: "1998–", city: "Pune" }, { id: "k2", name: "Prajakta Gadi", masked: "P. Gadi", sex: "f", years: "2001–", city: "Pune" }]
-        },
-        {
-          couple: [{ id: "s2", name: "Supriya Basani", masked: "S. Basani", sex: "f", years: "1979–", city: "Solapur" }, { id: "s2b", name: "Shailesh Basani", masked: "S. Basani", sex: "m", years: "1972–", city: "Solapur" }],
-          kids: [{ id: "k3", name: "Karthik Basani", masked: "K. Basani", sex: "m", years: "2007–", city: "Solapur" }, { id: "k4", name: "Kavya Basani", masked: "K. Basani", sex: "f", years: "2017–", city: "Solapur" }]
-        },
-        {
-          couple: [{ id: "me", name: "Rhushil Sambharam", masked: "R. Sambharam", sex: "m", years: "1982–", city: "Pune", isYou: true }, { id: "sp", name: "Priyanka Sambharam", masked: "P. Sambharam", sex: "f", years: "1986–", city: "Pune" }],
-          kids: [{ id: "k5", name: "Kruthika Sambharam", masked: "K. Sambharam", sex: "f", years: "2019–", city: "Pune" }]
-        }
+    let isMasked = true, currentUser = null, zoom = 1, activeEditId = null, uploadedPhotoData = "";
+    let state = JSON.parse(localStorage.getItem("mr_tree_state_v2") || "null") || {
+      people: [
+        { id: "gp1", name: "Ranga Sambharam", masked: "R. Sambharam", sex: "m", alive: false, gen: -2, years: "1912–1955", city: "Solapur" },
+        { id: "gp2", name: "Rangava Sambharam", masked: "R. Sambharam", sex: "f", alive: false, gen: -2, years: "1921–2004", city: "Solapur" },
+        { id: "p1", name: "Ranganath Sambharam", masked: "R. Sambharam", sex: "m", alive: false, gen: -1, years: "1946–", city: "Solapur" },
+        { id: "p2", name: "Lata Sambharam", masked: "L. Sambharam", sex: "f", alive: true, gen: -1, years: "1952–", city: "Pune" },
+        { id: "me", name: "Rhushil Sambharam", masked: "R. Sambharam", sex: "m", alive: true, gen: 0, years: "1982–", city: "Pune", isYou: true },
+        { id: "sp", name: "Priyanka Sambharam", masked: "P. Sambharam", sex: "f", alive: true, gen: 0, years: "1986–", city: "Pune" },
+        { id: "k5", name: "Kruthika Sambharam", masked: "K. Sambharam", sex: "f", alive: true, gen: 1, years: "2019–", city: "Pune" }
       ]
     };
 
-    const getAllPeople = () => {
-      const base = [...baseTree.parents, ...baseTree.couple, ...baseTree.children.flatMap(b => [...b.couple, ...b.kids])];
-      const extras = extraMembers.map((m, idx) => ({
-        id: m.id || `extra_${idx}`, name: m.name || "Member", masked: m.masked || "M.",
-        sex: m.sex || "m", years: m.years || "2026", city: m.city || "Pune"
-      }));
-      return [...base, ...extras].map(p => ({ ...p, ...(profileOverrides[p.id] || {}) }));
-    };
+    const saveLocalState = () => localStorage.setItem("mr_tree_state_v2", JSON.stringify(state));
 
-    const personCard = (p, showPlus = true) => {
+    function cardHtml(p) {
       const q = document.getElementById("searchBox").value.trim().toLowerCase();
       const hit = q && (p.name.toLowerCase().includes(q) || (p.city || "").toLowerCase().includes(q));
       const label = isMasked ? p.masked : p.name;
-      const initials = p.name.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
-      const imgSrc = p.photoData || p.photoUrl || "";
-      const avatarHtml = imgSrc ? `<img src="${imgSrc}" alt="${label}" />` : initials;
-      return `<div class="couple-cluster"><div class="person-card ${p.sex === 'f' ? 'female' : ''} ${p.isYou ? 'you' : ''}" style="${hit ? 'outline:3px solid #0f766e;' : ''}"><div class="avatar">${avatarHtml}</div><div class="p-info"><div class="p-name">${label}</div><div class="p-years">${p.years || ""} • ${p.city || ""}</div>${p.isYou ? '<span class="p-tag">You • 2026</span>' : ''}</div><button class="edit-ico" type="button" title="Edit profile" data-inspect="${p.id}">✎</button></div>${showPlus ? `<button class="plus-btn" type="button" data-add="${label}">+</button>` : ''}</div>`;
-    };
-    const coupleBlock = (pair, showPlus = true) => `<div class="couple-cluster"><div class="couple-cards"><div class="ring-badge">⚭</div>${personCard(pair[0], false)}${personCard(pair[1], false)}</div>${showPlus ? `<button class="plus-btn" type="button" data-add="${pair[0].masked} & ${pair[1].masked}">+</button>` : ''}</div>`;
+      const initials = p.name.split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
+      const avatar = (p.photoData || p.photoUrl) ? `<img src="${p.photoData || p.photoUrl}" alt="${label}" />` : initials;
+      const aliveClass = p.alive ? "alive" : "deceased";
+      const aliveText = p.alive ? "Living" : "Deceased";
+      return `
+        <div class="card ${p.sex === 'f' ? 'female' : ''} ${p.isYou ? 'you' : ''} ${p.stub ? 'stub' : ''}" style="${hit ? 'outline:3px solid #0f766e;' : ''}">
+          <div class="card-top">
+            <div class="avatar">${avatar}</div>
+            <div>
+              <div class="name">${label}</div>
+              <div class="sub">${p.years || "Year N/A"} • ${p.city || "India"}</div>
+              ${p.isYou ? '<div class="sub" style="color:var(--brass);font-weight:700;">You • 2026</div>' : ''}
+            </div>
+          </div>
+          <span class="status-chip ${aliveClass}">${aliveText}</span>
+          <button class="edit-btn" type="button" data-edit="${p.id}">✎ Edit</button>
+        </div>
+      `;
+    }
 
     function render() {
-      const byId = Object.fromEntries(getAllPeople().map(p => [p.id, p]));
-      const kidsHtml = baseTree.children.map(b => `<div class="child-col">${coupleBlock([byId[b.couple[0].id], byId[b.couple[1].id]], true)}<div class="v-stem"></div><div class="children-row">${b.kids.map(k => personCard(byId[k.id], true)).join("")}</div></div>`).join("");
-      const extraHtml = extraMembers.length ? `<div style="margin-top:24px;text-align:center;"><div style="font-size:0.76rem;color:var(--muted);margin-bottom:8px;">Firestore Additions (${extraMembers.length})</div><div class="children-row">${extraMembers.map((m, idx) => personCard(byId[m.id || `extra_${idx}`], false)).join("")}</div></div>` : "";
-      document.getElementById("stage").innerHTML = `<div class="gen-row">${coupleBlock([byId.gp1, byId.gp2], true)}</div><div class="v-stem"></div><div class="gen-row">${coupleBlock([byId.p1, byId.p2], true)}</div><div class="v-stem"></div><div class="h-bar"></div><div class="children-row">${kidsHtml}</div>${extraHtml}`;
+      const gens = [...new Set(state.people.map(p => p.gen ?? 0))].sort((a, b) => a - b);
+      document.getElementById("stage").innerHTML = gens.map(g => {
+        const list = state.people.filter(p => (p.gen ?? 0) === g);
+        const title = g === 0 ? "Generation 0 (2026 Anchor)" : g < 0 ? `Ancestral Gen ${g}` : `Descendant Gen +${g}`;
+        return `<div class="band"><div class="band-label">${title} • ${list.length}</div><div class="row">${list.map(cardHtml).join("")}</div></div>`;
+      }).join("");
       document.getElementById("maskBtn").textContent = isMasked ? "Privacy: Masked" : "Privacy: Unmasked";
     }
 
-    function openEditModal(id) {
-      const p = getAllPeople().find(x => x.id === id);
+    function openEdit(id) {
+      const p = state.people.find(x => x.id === id);
       if (!p) return;
       activeEditId = id;
       uploadedPhotoData = p.photoData || "";
@@ -324,173 +291,182 @@
       const last = parts.length > 1 ? parts.pop() : "";
       const first = parts.join(" ");
 
-      document.getElementById("modalTitle").textContent = `Edit Profile — ${isMasked ? p.masked : p.name}`;
+      document.getElementById("modalTitle").textContent = `Edit — ${isMasked ? p.masked : p.name}`;
       document.getElementById("fFirst").value = p.firstName ?? first;
       document.getElementById("fLast").value = p.lastName ?? last;
       document.getElementById("fSex").value = p.sex || "m";
+      document.getElementById("fAlive").value = p.alive ? "living" : "deceased";
       document.getElementById("fYears").value = p.years || "";
       document.getElementById("fCity").value = p.city || "";
-      document.getElementById("fPhotoUrl").value = p.photoUrl || "";
-      document.getElementById("fGotra").value = p.gotra || "Choukrila";
       document.getElementById("fFather").value = p.father || "";
       document.getElementById("fMother").value = p.mother || "";
+      document.getElementById("fBrothers").value = p.brothers || 0;
+      document.getElementById("fSisters").value = p.sisters || 0;
+      document.getElementById("fGotra").value = p.gotra || "Choukrila";
       document.getElementById("fSpouse").value = p.spouse || "";
+      document.getElementById("fPhotoUrl").value = p.photoUrl || "";
       document.getElementById("fLinkedin").value = p.linkedin || "";
       document.getElementById("fFacebook").value = p.facebook || "";
       document.getElementById("fWork").value = p.work || "";
-      document.getElementById("fEdu").value = p.education || "";
+      document.getElementById("fTithi").value = p.tithi || "";
       document.getElementById("fNotes").value = p.notes || "";
-      document.getElementById("fPhotoFile").value = "";
-      syncSocialLinks();
-      syncAvatarPreview(p);
+      document.getElementById("modalAvatar").innerHTML = (p.photoData || p.photoUrl) ? `<img src="${p.photoData || p.photoUrl}" />` : p.name.slice(0,2).toUpperCase();
+      document.getElementById("openLinkedin").href = p.linkedin || "https://www.linkedin.com";
+      document.getElementById("openFacebook").href = p.facebook || "https://www.facebook.com";
 
-      const missing = [];
-      if (!p.father) missing.push("father's name");
-      if (!p.mother) missing.push("mother's name");
-      if (!p.work) missing.push("occupation");
-      if (!(p.photoData || p.photoUrl)) missing.push("a portrait photo");
       document.getElementById("aiQuestionBox").innerHTML =
-        `<strong>AI Lineage Assistant:</strong> To strengthen ${isMasked ? p.masked : p.name}'s record, consider adding ${missing.length ? missing.join(", ") : "birth tithi/notes"}. You can also paste a <strong>LinkedIn</strong> or <strong>Facebook</strong> URL in <em>Photo &amp; Social Links</em> to open their profile and attach a photo.`;
+        `<strong>AI Branch Prompt:</strong> Is <strong>${isMasked ? p.masked : p.name}</strong> living or deceased? Enter their <strong>Father/Mother</strong> to create cards <em>above</em> them, and set <strong>Brothers/Sisters</strong> in <em>Parents &amp; Siblings</em> to scaffold branches automatically.`;
 
       document.querySelectorAll(".nav-item").forEach((b, i) => b.classList.toggle("active", i === 0));
-      document.querySelectorAll("[data-panel]").forEach((el, i) => { el.style.display = i === 0 ? "block" : "none"; });
+      document.querySelectorAll("[data-panel]").forEach((el, i) => el.style.display = i === 0 ? "block" : "none");
       document.getElementById("editModal").classList.add("open");
     }
 
-    function syncSocialLinks() {
-      const li = document.getElementById("fLinkedin").value.trim();
-      const fb = document.getElementById("fFacebook").value.trim();
-      const liBtn = document.getElementById("openLinkedin");
-      const fbBtn = document.getElementById("openFacebook");
-      liBtn.href = li || "https://www.linkedin.com";
-      fbBtn.href = fb || "https://www.facebook.com";
-    }
-
-    function syncAvatarPreview(p) {
-      const box = document.getElementById("modalAvatar");
-      const src = uploadedPhotoData || document.getElementById("fPhotoUrl").value.trim();
-      if (src) box.innerHTML = `<img src="${src}" alt="Preview" />`;
-      else box.textContent = (p?.name || "MR").split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
-    }
-
-    document.querySelectorAll(".nav-item").forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        const sec = btn.dataset.sec;
-        document.querySelectorAll("[data-panel]").forEach(el => { el.style.display = el.dataset.panel === sec ? "block" : "none"; });
+    document.querySelectorAll(".nav-item").forEach(b => {
+      b.onclick = () => {
+        document.querySelectorAll(".nav-item").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        document.querySelectorAll("[data-panel]").forEach(el => el.style.display = el.dataset.panel === b.dataset.sec ? "block" : "none");
       };
     });
-    document.getElementById("fLinkedin").oninput = syncSocialLinks;
-    document.getElementById("fFacebook").oninput = syncSocialLinks;
-    document.getElementById("fPhotoUrl").oninput = () => syncAvatarPreview();
     document.getElementById("fPhotoFile").onchange = (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => { uploadedPhotoData = String(reader.result || ""); syncAvatarPreview(); };
-      reader.readAsDataURL(file);
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { uploadedPhotoData = String(r.result || ""); document.getElementById("modalAvatar").innerHTML = `<img src="${uploadedPhotoData}" />`; };
+      r.readAsDataURL(f);
     };
     document.getElementById("closeModal").onclick = () => document.getElementById("editModal").classList.remove("open");
     document.getElementById("cancelModal").onclick = () => document.getElementById("editModal").classList.remove("open");
 
     document.getElementById("saveModal").onclick = async () => {
-      if (!activeEditId) return;
-      const firstName = document.getElementById("fFirst").value.trim();
-      const lastName = document.getElementById("fLast").value.trim();
-      const fullName = `${firstName} ${lastName}`.trim() || "Member";
+      const p = state.people.find(x => x.id === activeEditId);
+      if (!p) return;
+      const first = document.getElementById("fFirst").value.trim();
+      const last = document.getElementById("fLast").value.trim();
+      const fullName = `${first} ${last}`.trim() || p.name;
       const masked = fullName.split(/\s+/).map(w => w[0] ? w[0].toUpperCase() + "." : "").join(" ");
-      const patch = {
-        firstName, lastName, name: fullName, masked,
+      const alive = document.getElementById("fAlive").value === "living";
+      const father = document.getElementById("fFather").value.trim();
+      const mother = document.getElementById("fMother").value.trim();
+      const brothers = Math.max(0, Number(document.getElementById("fBrothers").value || 0));
+      const sisters = Math.max(0, Number(document.getElementById("fSisters").value || 0));
+
+      Object.assign(p, {
+        firstName: first, lastName: last, name: fullName, masked, alive, stub: false,
         sex: document.getElementById("fSex").value,
         years: document.getElementById("fYears").value.trim(),
         city: document.getElementById("fCity").value.trim(),
+        father, mother, brothers, sisters,
+        gotra: document.getElementById("fGotra").value.trim(),
+        spouse: document.getElementById("fSpouse").value.trim(),
         photoUrl: document.getElementById("fPhotoUrl").value.trim(),
         photoData: uploadedPhotoData,
-        gotra: document.getElementById("fGotra").value.trim(),
-        father: document.getElementById("fFather").value.trim(),
-        mother: document.getElementById("fMother").value.trim(),
-        spouse: document.getElementById("fSpouse").value.trim(),
         linkedin: document.getElementById("fLinkedin").value.trim(),
         facebook: document.getElementById("fFacebook").value.trim(),
         work: document.getElementById("fWork").value.trim(),
-        education: document.getElementById("fEdu").value.trim(),
+        tithi: document.getElementById("fTithi").value.trim(),
         notes: document.getElementById("fNotes").value.trim()
+      });
+
+      const parentGen = (p.gen ?? 0) - 1;
+      const addParentIfMissing = (parentName, sex) => {
+        if (!parentName) return;
+        const exists = state.people.some(x => x.name.toLowerCase() === parentName.toLowerCase() && x.gen === parentGen);
+        if (!exists) {
+          state.people.push({
+            id: `par_${Date.now()}_${sex}`,
+            name: parentName,
+            masked: parentName.split(/\s+/).map(w => w[0] ? w[0].toUpperCase() + "." : "").join(" "),
+            sex, alive: false, gen: parentGen, city: p.city || "India"
+          });
+        }
       };
-      profileOverrides[activeEditId] = patch;
-      localStorage.setItem("mr_profile_overrides", JSON.stringify(profileOverrides));
+      addParentIfMissing(father, "m");
+      addParentIfMissing(mother, "f");
+
+      const addSiblings = (count, sex, label) => {
+        const existing = state.people.filter(x => x.siblingOf === p.id && x.sex === sex).length;
+        for (let i = existing + 1; i <= count; i++) {
+          state.people.push({
+            id: `sib_${p.id}_${sex}_${i}`,
+            name: `${label} ${i} (${last || fullName})`,
+            masked: `${label[0]}. ${last || "S."}`,
+            sex, alive: true, stub: true, siblingOf: p.id, gen: p.gen ?? 0, city: p.city || "India"
+          });
+        }
+      };
+      addSiblings(brothers, "m", "Brother");
+      addSiblings(sisters, "f", "Sister");
+
+      saveLocalState();
       render();
       document.getElementById("editModal").classList.remove("open");
 
       if (currentUser) {
-        try {
-          await setDoc(doc(db, "memberProfiles", activeEditId), { ...patch, updatedBy: currentUser.uid, updatedAt: serverTimestamp() }, { merge: true });
-          showDrawer(`Saved <strong>${fullName}</strong> locally and to Firestore.`);
-        } catch (err) {
-          showDrawer(`Saved locally; Firestore sync note: ${err.message}`);
-        }
-      } else {
-        showDrawer(`Saved <strong>${fullName}</strong> locally. Sign in to sync with Firestore.`);
+        try { await setDoc(doc(db, "memberProfiles", p.id), { ...p, updatedBy: currentUser.uid, updatedAt: serverTimestamp() }, { merge: true }); }
+        catch (_) {}
       }
+      showDrawer(`Updated <strong>${fullName}</strong> (${alive ? "Living" : "Deceased"}) • Parents placed at Gen ${parentGen} • ${brothers}B / ${sisters}S branches ready.`);
     };
 
-    document.getElementById("maskBtn").onclick = () => { isMasked = !isMasked; render(); showDrawer(isMasked ? "Privacy set to Masked." : "Privacy set to Unmasked."); };
+    document.getElementById("stage").onclick = (e) => {
+      const btn = e.target.closest("[data-edit]");
+      if (btn) openEdit(btn.dataset.edit);
+    };
+    document.getElementById("maskBtn").onclick = () => { isMasked = !isMasked; render(); };
     document.getElementById("searchBox").oninput = render;
     document.getElementById("zoomIn").onclick = () => { zoom = Math.min(1.6, +(zoom + 0.12).toFixed(2)); document.getElementById("stage").style.transform = `scale(${zoom})`; };
     document.getElementById("zoomOut").onclick = () => { zoom = Math.max(0.55, +(zoom - 0.12).toFixed(2)); document.getElementById("stage").style.transform = `scale(${zoom})`; };
     document.getElementById("zoomReset").onclick = () => { zoom = 1; document.getElementById("stage").style.transform = "scale(1)"; };
-    document.querySelectorAll(".pill").forEach(el => { el.onclick = () => showDrawer(rishiInfo[el.dataset.rishi]); });
-    document.getElementById("stage").onclick = (e) => {
-      const addBtn = e.target.closest("[data-add]");
-      if (addBtn) { const inp = document.getElementById("cmdInput"); inp.value = `add Child of ${addBtn.dataset.add}, 2025, Pune`; inp.focus(); return; }
-      const insp = e.target.closest("[data-inspect]");
-      if (insp) openEditModal(insp.dataset.inspect);
-    };
-
+    document.querySelectorAll(".pill").forEach(el => {
+      const info = {
+        markandeya: "Sage Markandeya & Marudmati (Root Puranic lineage).",
+        bhavana: "Bhavana Rishi (101 Gotra progenitor).",
+        choukrila: "Choukrila Rishi (Sambharam surname branch)."
+      };
+      el.onclick = () => showDrawer(`<strong>${el.textContent}:</strong> ${info[el.dataset.rishi]}`);
+    });
     document.getElementById("authBtn").onclick = async () => {
-      if (currentUser) { await signOut(auth); showDrawer("Signed out."); return; }
-      try { await signInWithPopup(auth, provider); }
-      catch (err) {
-        if (err.code === "auth/popup-blocked" || err.code === "auth/cancelled-popup-request") await signInWithRedirect(auth, provider);
-        else showDrawer(`<strong>Sign-in error:</strong> ${err.code || err.message}`);
-      }
+      if (currentUser) await signOut(auth);
+      else { try { await signInWithPopup(auth, provider); } catch (e) { await signInWithRedirect(auth, provider); } }
     };
-
     document.getElementById("cmdForm").onsubmit = async (e) => {
       e.preventDefault();
       const inp = document.getElementById("cmdInput");
       const text = inp.value.trim();
       if (!text) return;
       const lower = text.toLowerCase();
-      if (lower === "unmask") { isMasked = false; render(); showDrawer("Unmasked names enabled."); inp.value = ""; return; }
-      if (lower === "mask") { isMasked = true; render(); showDrawer("Masked privacy enabled."); inp.value = ""; return; }
+      if (lower === "unmask") { isMasked = false; render(); inp.value = ""; return; }
+      if (lower === "mask") { isMasked = true; render(); inp.value = ""; return; }
       if (lower.startsWith("add ")) {
-        if (!currentUser) { showDrawer("Sign in with Google first to save to Firestore."); return; }
-        const [name, years, city] = text.slice(4).split(",").map(s => s.trim());
-        const masked = (name || "Member").split(" ").map(w => w[0] + ".").join(" ");
-        await addDoc(collection(db, "members"), { name: name || "New Member", masked, years: years || "2026", city: city || "Pune", addedBy: currentUser.uid, createdAt: serverTimestamp() });
-        showDrawer(`Saved <strong>${name}</strong> to Firestore.`);
+        const [name, years, city, status] = text.slice(4).split(",").map(s => s.trim());
+        const alive = (status || "living").toLowerCase() !== "deceased";
+        const newPerson = {
+          id: `m_${Date.now()}`, name: name || "New Member",
+          masked: (name || "M.").split(/\s+/).map(w => w[0] ? w[0].toUpperCase() + "." : "").join(" "),
+          sex: "m", alive, gen: 0, years: years || "2026", city: city || "Pune"
+        };
+        state.people.push(newPerson);
+        saveLocalState();
+        render();
+        if (currentUser) await addDoc(collection(db, "members"), { ...newPerson, addedBy: currentUser.uid, createdAt: serverTimestamp() });
+        showDrawer(`Added <strong>${newPerson.name}</strong> (${alive ? "Living" : "Deceased"}).`);
         inp.value = "";
-        return;
       }
-      showDrawer("Try <code>add Ramesh Sambharam, 1955, Pune</code>, <code>unmask</code>, or <code>mask</code>.");
     };
-
-    onAuthStateChanged(auth, (user) => {
-      currentUser = user;
-      document.getElementById("authBtn").textContent = user ? "Sign Out" : "Sign In";
-      document.getElementById("userLabel").textContent = user ? `Signed in: ${user.displayName || user.email}` : "Viewing as Guest";
+    onAuthStateChanged(auth, (u) => {
+      currentUser = u;
+      document.getElementById("authBtn").textContent = u ? "Sign Out" : "Sign In";
+      document.getElementById("userLabel").textContent = u ? `Signed in: ${u.displayName || u.email}` : "Viewing as Guest";
     });
-
-    onSnapshot(query(collection(db, "members"), orderBy("createdAt", "asc")), (snap) => {
-      extraMembers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      document.getElementById("statusMeta").textContent = `Sambharam Tree • ${67 + extraMembers.length} loaded • Live Firestore`;
+    onSnapshot(query(collection(db, "members"), orderBy("createdAt", "asc")), () => {
+      document.getElementById("statusMeta").textContent = `Heritage Canvas • ${state.people.length} members • Live Firestore`;
       render();
-    }, (err) => {
-      document.getElementById("statusMeta").textContent = `Sambharam Tree • Firestore error: ${err.code}`;
+    }, () => {
+      document.getElementById("statusMeta").textContent = `Heritage Canvas • ${state.people.length} members • Local/Offline`;
       render();
     });
-
     render();
   </script>
 </body>
