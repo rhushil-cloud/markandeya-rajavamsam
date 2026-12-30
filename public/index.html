@@ -3,28 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Markandeya Rajavamsam — Lineage & Gotra Explorer</title>
+  <title>Markandeya Rajavamsam — 101 Gotras & Lineage Canvas</title>
   <style>
     :root {
-      --bg: #f8f6f2;
+      --bg: #f8f5ee;
       --card: #ffffff;
       --primary: #7c2d12;
       --primary-light: #fef3c7;
+      --gold: #b45309;
       --accent: #0f766e;
       --text: #1f2937;
       --muted: #6b7280;
       --border: #e5e7eb;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 92px; }
+    body {
+      background: var(--bg); color: var(--text); padding-bottom: 96px;
+      position: relative; overflow-x: hidden;
+    }
+    /* Subtle golden tree / drop watermark */
+    body::before {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.08;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cpath fill='%23b45309' d='M200 35C145 110 95 175 95 245a105 105 0 0 0 210 0c0-70-50-135-105-210zm0 85v235m0-155-55-45m55 85 65-55m-65 15-45 35'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: center 120px; background-size: 520px;
+    }
     header {
       background: linear-gradient(135deg, #7c2d12, #9a3412);
-      color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 20;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+      color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 25;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.14);
     }
     .header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     h1 { font-size: 1.15rem; font-weight: 700; }
-    .subtitle { font-size: 0.76rem; opacity: 0.9; margin-top: 2px; }
+    .subtitle { font-size: 0.76rem; opacity: 0.92; margin-top: 2px; }
     .header-actions { display: flex; gap: 6px; align-items: center; }
     .toggle-btn {
       background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4);
@@ -32,34 +43,59 @@
       cursor: pointer; font-weight: 600; white-space: nowrap;
     }
     .toggle-btn.auth { background: #fff; color: var(--primary); border-color: #fff; }
-    .tabs {
-      display: flex; gap: 8px; padding: 12px 16px; background: #fff;
-      border-bottom: 1px solid var(--border); overflow-x: auto;
+    .mission-banner {
+      background: #fffbeb; border-bottom: 1px solid #fde68a; color: #78350f;
+      padding: 8px 16px; font-size: 0.8rem; text-align: center; position: relative; z-index: 10;
     }
-    .tab {
-      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
-      background: #fff; font-size: 0.85rem; cursor: pointer; font-weight: 500;
+    .toolbar {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 10px 16px; background: #fff; border-bottom: 1px solid var(--border);
+      flex-wrap: wrap; position: relative; z-index: 10;
+    }
+    .tabs, .zoom-controls { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .tab, .zoom-btn {
+      padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border);
+      background: #fff; font-size: 0.82rem; cursor: pointer; font-weight: 500;
     }
     .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    main { max-width: 760px; margin: 0 auto; padding: 16px; }
+    main { max-width: 860px; margin: 0 auto; padding: 16px; position: relative; z-index: 5; }
+    .status-bar {
+      font-size: 0.76rem; color: var(--muted); margin-bottom: 10px;
+      display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .tree-viewport { overflow: auto; padding-bottom: 12px; }
+    .tree-canvas { transform-origin: top center; transition: transform 0.15s ease; }
     .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+      background: rgba(255,255,255,0.96); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.05);
     }
-    .node { border-left: 3px solid var(--primary); padding-left: 14px; margin: 12px 0; }
+    .rishi-card {
+      display: flex; gap: 12px; align-items: center; background: #fffaf5;
+      border: 1px solid #fed7aa; border-radius: 12px; padding: 12px; margin-bottom: 10px;
+    }
+    .portrait {
+      width: 54px; height: 54px; border-radius: 12px; background: #fef3c7;
+      border: 1px solid #f59e0b; display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem; font-weight: 700; color: var(--gold); flex-shrink: 0; text-align: center;
+    }
+    .node { border-left: 3px solid var(--gold); padding-left: 14px; margin: 10px 0; }
     .node-box {
-      background: #fffaf5; border: 1px solid #fed7aa; border-radius: 10px;
+      background: #fff; border: 1px solid #e5e7eb; border-radius: 10px;
       padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      margin-bottom: 8px;
     }
-    .node-box.gap {
-      background: #f3f4f6; border: 1.5px dashed #9ca3af; color: #4b5563;
-      font-size: 0.84rem; text-align: center; justify-content: center;
+    .node-box.you {
+      border: 2px solid var(--gold); background: #fffbeb;
+    }
+    .node-box.empty {
+      border: 1.5px dashed #d97706; background: #fffdf7; color: #78350f; cursor: pointer;
     }
     .badge {
       font-size: 0.7rem; padding: 3px 8px; border-radius: 999px;
-      background: var(--primary-light); color: var(--primary); font-weight: 600;
+      background: var(--primary-light); color: var(--primary); font-weight: 600; white-space: nowrap;
     }
     .badge.green { background: #dcfce7; color: #166534; }
+    .badge.gold { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
     .badge.gray { background: #e5e7eb; color: #374151; }
     .map-row {
       display: flex; justify-content: space-between; align-items: center;
@@ -74,10 +110,6 @@
       display: none; background: #fff; border: 1px solid var(--border);
       border-radius: 12px; padding: 12px; margin-bottom: 12px; font-size: 0.88rem; line-height: 1.45;
     }
-    .status-bar {
-      font-size: 0.75rem; color: var(--muted); margin-bottom: 10px;
-      display: flex; justify-content: space-between; align-items: center;
-    }
     .chat-bar {
       position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
       border-top: 1px solid var(--border); padding: 10px 14px;
@@ -87,7 +119,6 @@
       flex: 1; padding: 11px 14px; border: 1px solid #d1d5db; border-radius: 999px;
       font-size: 0.9rem; outline: none;
     }
-    .chat-bar input:focus { border-color: var(--primary); }
     .send-btn {
       background: var(--primary); color: #fff; border: none; border-radius: 999px;
       padding: 10px 16px; font-weight: 600; font-size: 0.85rem; cursor: pointer;
@@ -100,7 +131,7 @@
     <div class="header-top">
       <div>
         <h1>Markandeya Rajavamsam</h1>
-        <div class="subtitle">101 Gotras • Choukrila Rishi • Sambharam Branch</div>
+        <div class="subtitle">101 Gotras • Choukrila Rishi • Sambharam Branch (2026 Anchor)</div>
       </div>
       <div class="header-actions">
         <button id="maskBtn" class="toggle-btn" onclick="window.toggleMask()">Privacy: Masked</button>
@@ -109,10 +140,23 @@
     </div>
   </header>
 
-  <div class="tabs">
-    <button class="tab active" onclick="window.switchTab('tree', this)">Lineage Tree</button>
-    <button class="tab" onclick="window.switchTab('map', this)">World Map</button>
-    <button class="tab" onclick="window.switchTab('gotras', this)">101 Gotras</button>
+  <div class="mission-banner">
+    <strong>Purpose:</strong> Preserving the 101 Markandeya Gotras, honoring Rishi &amp; consort records, and bridging living families to their ancestral roots.
+  </div>
+
+  <div class="toolbar">
+    <div class="tabs">
+      <button class="tab active" onclick="window.switchTab('tree', this)">Lineage Tree</button>
+      <button class="tab" onclick="window.switchTab('scaffold', this)">100-Gen Scaffold</button>
+      <button class="tab" onclick="window.switchTab('map', this)">World Map</button>
+      <button class="tab" onclick="window.switchTab('gotras', this)">101 Gotras</button>
+    </div>
+    <div class="zoom-controls">
+      <button class="zoom-btn" onclick="window.setZoom(-0.1)">-</button>
+      <span id="zoomLabel" style="font-size:0.78rem;min-width:42px;text-align:center;">100%</span>
+      <button class="zoom-btn" onclick="window.setZoom(0.1)">+</button>
+      <button class="zoom-btn" onclick="window.resetZoom()">Reset</button>
+    </div>
   </div>
 
   <main>
@@ -122,43 +166,55 @@
     </div>
     <div id="aiReply" class="chat-log"></div>
 
-    <!-- TREE VIEW -->
+    <!-- LINEAGE TREE -->
     <section id="tab-tree">
-      <div class="card">
-        <div class="node-box">
-          <div>
-            <strong>Sage Markandeya (Root)</strong><br>
-            <span style="font-size:0.78rem;color:var(--muted)">102nd Overarching Lineage • Bhargava Gana</span>
-          </div>
-          <span class="badge">Root</span>
-        </div>
-
-        <div class="node">
-          <div class="node-box">
-            <div>
-              <strong>Bhavana Rishi</strong><br>
-              <span style="font-size:0.78rem;color:var(--muted)">Progenitor of the 101 Gotra Rishis</span>
-            </div>
-            <span class="badge">101 Sons</span>
-          </div>
-
-          <div class="node">
-            <div class="node-box">
-              <div>
-                <strong>Choukrila Rishi Gotra</strong><br>
-                <span style="font-size:0.78rem;color:var(--muted)">Active branch for Surname: Sambharam</span>
+      <div class="tree-viewport">
+        <div id="treeCanvas" class="tree-canvas">
+          <div class="card">
+            <div class="rishi-card">
+              <div class="portrait">RISHI<br>IMG</div>
+              <div style="flex:1;">
+                <strong>Sage Markandeya &amp; Consort Marudmati</strong> <span class="badge">Root</span><br>
+                <span style="font-size:0.78rem;color:var(--muted)">
+                  Epoch/Tithi: Chiranjivi Puranic tradition (exact CE date unrecorded) • Son noted in Agni Purana: Vedashiras
+                </span>
               </div>
-              <span class="badge green">Matched</span>
             </div>
 
             <div class="node">
-              <div class="node-box gap">
-                <span>⋮ Generation Gap Explorer: Unmapped links between Choukrila Rishi and 1800s ancestors — sign in &amp; add grandparents to bridge!</span>
+              <div class="rishi-card">
+                <div class="portrait">GOTRA<br>IMG</div>
+                <div style="flex:1;">
+                  <strong>Bhavana Rishi</strong> <span class="badge">101 Gotras</span><br>
+                  <span style="font-size:0.78rem;color:var(--muted)">Progenitor mapping to the 101 Gotra Rishis</span>
+                </div>
               </div>
-              <div class="node" id="livingBranch"></div>
+
+              <div class="node">
+                <div class="node-box">
+                  <div>
+                    <strong>Choukrila Rishi Gotra</strong><br>
+                    <span style="font-size:0.78rem;color:var(--muted)">Matched Surname: Sambharam</span>
+                  </div>
+                  <span class="badge green">Matched</span>
+                </div>
+
+                <div class="node" id="livingBranch"></div>
+              </div>
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- 100-GENERATION SCAFFOLD -->
+    <section id="tab-scaffold" class="hidden">
+      <div class="card">
+        <h3 style="font-size:0.98rem;margin-bottom:4px;">2026 → 100-Generation Ancestor Scaffold</h3>
+        <p style="font-size:0.82rem;color:var(--muted);margin-bottom:12px;">
+          Start with <strong>Name, Father's Name, Birth Year &amp; Gotra</strong>. Click any dashed slot to fill a missing generation in Firestore.
+        </p>
+        <div id="scaffoldList"></div>
       </div>
     </section>
 
@@ -174,9 +230,6 @@
     <section id="tab-gotras" class="hidden">
       <div class="card">
         <h3 style="font-size:0.95rem;margin-bottom:8px;">Featured Gotra Rishis</h3>
-        <p style="font-size:0.84rem;color:var(--muted);margin-bottom:10px;">
-          Search any surname in the bottom bar to check its gotra mapping.
-        </p>
         <div class="map-row"><strong>Choukrila Rishi</strong><span class="badge green">Sambharam</span></div>
         <div class="map-row"><strong>Vashishta Rishi</strong><span class="badge">340+ house names</span></div>
         <div class="map-row"><strong>Mareecha Rishi</strong><span class="badge">260+ house names</span></div>
@@ -187,7 +240,7 @@
   </main>
 
   <div class="chat-bar">
-    <input id="aiInput" type="text" placeholder="Try: 'add Ramesh Sambharam, Pune' or 'unmask'..." onkeydown="if(event.key==='Enter') window.handleAI()" />
+    <input id="aiInput" type="text" placeholder="Add: 'add Ramesh Sambharam, Pune, 1955' or 'unmask'..." onkeydown="if(event.key==='Enter') window.handleAI()" />
     <button class="send-btn" onclick="window.handleAI()">Ask</button>
   </div>
 
@@ -217,23 +270,24 @@
 
     let isMasked = true;
     let currentUser = null;
+    let zoom = 1;
 
     const defaultMembers = [
-      { name: "Ranganath Sambharam", masked: "R. Sambharam", relation: "Father / Ancestor", city: "Solapur, Maharashtra", status: "Ancestral", tag: "Core Lineage" },
-      { name: "Rhushil R. Sambharam", masked: "R. S.", relation: "Self / Tree Admin", city: "Pune, Maharashtra", status: "Living", tag: "Core Lineage" },
-      { name: "Priyanka Sambharam", masked: "P. S.", relation: "Spouse", city: "Pune, Maharashtra", status: "Living", tag: "Extended / Affinity" },
-      { name: "Kruthika Sambharam", masked: "K. S.", relation: "Daughter", city: "Pune, Maharashtra", status: "Living", tag: "Core Lineage" }
+      { name: "Ranganath Sambharam", masked: "R. Sambharam", relation: "Father / Ancestor", city: "Solapur, Maharashtra", status: "Ancestral", tag: "Gen 2", isYou: false },
+      { name: "Rhushil R. Sambharam", masked: "R. S.", relation: "2026 Anchor • Tree Admin", city: "Pune, Maharashtra", status: "Living", tag: "You Are Here", isYou: true },
+      { name: "Priyanka Sambharam", masked: "P. S.", relation: "Spouse", city: "Pune, Maharashtra", status: "Living", tag: "Extended / Affinity", isYou: false },
+      { name: "Kruthika Sambharam", masked: "K. S.", relation: "Daughter", city: "Pune, Maharashtra", status: "Living", tag: "Gen 0 / Next", isYou: false }
     ];
     let members = [...defaultMembers];
 
     function render() {
       document.getElementById("livingBranch").innerHTML = members.map(m => `
-        <div class="node-box" style="margin-bottom:8px;">
+        <div class="node-box ${m.isYou ? 'you' : ''}">
           <div>
             <strong>${isMasked ? m.masked : m.name}</strong><br>
-            <span style="font-size:0.78rem;color:var(--muted)">${m.relation || "Member"} • ${m.city || "India"} • ${m.tag || "Lineage"}</span>
+            <span style="font-size:0.78rem;color:var(--muted)">${m.relation || "Member"} • ${m.city || "India"}</span>
           </div>
-          <span class="badge ${m.status === 'Living' ? 'green' : 'gray'}">${m.status || "Living"}</span>
+          <span class="badge ${m.isYou ? 'gold' : (m.status === 'Living' ? 'green' : 'gray')}">${m.tag || m.status || "Living"}</span>
         </div>
       `).join("");
 
@@ -246,6 +300,30 @@
           <a class="map-link" target="_blank" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(m.city || 'India')}">Google Map ↗</a>
         </div>
       `).join("");
+
+      // 100-generation scaffold starting from 2026
+      const rows = [];
+      for (let gen = 1; gen <= 100; gen++) {
+        const approxYear = 2026 - (gen - 1) * 28;
+        const matched = gen === 1 ? members.find(m => m.isYou) : null;
+        if (matched) {
+          rows.push(`
+            <div class="node-box you">
+              <div><strong>Gen ${gen} (~${approxYear}): ${isMasked ? matched.masked : matched.name}</strong><br><span style="font-size:0.76rem;color:var(--muted)">${matched.city}</span></div>
+              <span class="badge gold">You Are Here</span>
+            </div>
+          `);
+        } else if (gen <= 12 || gen === 100) {
+          rows.push(`
+            <div class="node-box empty" onclick="window.promptSlot(${gen}, ${approxYear})">
+              <div><strong>Gen ${gen} (~${approxYear}): Empty Record</strong><br><span style="font-size:0.76rem;">Tap to add ancestor name, father, birthplace &amp; photo</span></div>
+              <span class="badge">Needs Update</span>
+            </div>
+          `);
+        }
+      }
+      rows.push(`<div class="node-box" style="background:#f9fafb;color:var(--muted);"><span>Gens 13–99: Collapsed for mobile speed — zoom or use AI search to jump to any generation.</span></div>`);
+      document.getElementById("scaffoldList").innerHTML = rows.join("");
 
       document.getElementById("maskBtn").textContent = isMasked ? "Privacy: Masked" : "Privacy: Unmasked";
     }
@@ -269,28 +347,37 @@
       members = [...defaultMembers, ...liveDocs];
       document.getElementById("dbStatus").textContent = `Live Firestore connected • ${liveDocs.length} saved`;
       render();
-    }, (err) => {
-      document.getElementById("dbStatus").textContent = "Read locked — deploy firestore.rules to sync";
-      console.warn(err);
+    }, () => {
+      document.getElementById("dbStatus").textContent = "Offline / Rules check needed";
       render();
     });
 
+    window.setZoom = (delta) => {
+      zoom = Math.min(1.5, Math.max(0.65, +(zoom + delta).toFixed(2)));
+      document.getElementById("treeCanvas").style.transform = `scale(${zoom})`;
+      document.getElementById("zoomLabel").textContent = `${Math.round(zoom * 100)}%`;
+    };
+    window.resetZoom = () => {
+      zoom = 1;
+      document.getElementById("treeCanvas").style.transform = "scale(1)";
+      document.getElementById("zoomLabel").textContent = "100%";
+    };
+
+    window.promptSlot = (gen, approxYear) => {
+      const input = document.getElementById("aiInput");
+      input.value = `add Ancestor Gen ${gen} Sambharam, Solapur, ${approxYear}`;
+      input.focus();
+    };
+
     window.handleAuth = async () => {
-      if (currentUser) {
-        await signOut(auth);
-      } else {
-        try {
-          await signInWithPopup(auth, provider);
-        } catch (e) {
-          alert("Sign-in cancelled or blocked: " + e.message);
-        }
+      if (currentUser) await signOut(auth);
+      else {
+        try { await signInWithPopup(auth, provider); }
+        catch (e) { alert("Sign-in error: " + e.message); }
       }
     };
 
-    window.toggleMask = () => {
-      isMasked = !isMasked;
-      render();
-    };
+    window.toggleMask = () => { isMasked = !isMasked; render(); };
 
     window.switchTab = (id, btn) => {
       document.querySelectorAll("section").forEach(s => s.classList.add("hidden"));
@@ -307,41 +394,40 @@
       const reply = document.getElementById("aiReply");
       reply.style.display = "block";
 
-      if (lower.includes("unmask") || lower.includes("show names")) {
-        isMasked = false;
-        render();
+      if (lower.includes("unmask")) {
+        isMasked = false; render();
         reply.innerHTML = "<strong>Assistant:</strong> Switched to <em>Unmasked</em> view.";
-      } else if (lower.includes("mask") || lower.includes("hide")) {
-        isMasked = true;
-        render();
+      } else if (lower.includes("mask")) {
+        isMasked = true; render();
         reply.innerHTML = "<strong>Assistant:</strong> Privacy set to <em>Masked</em> default.";
       } else if (lower.startsWith("add ")) {
         if (!currentUser) {
-          reply.innerHTML = "<strong>Assistant:</strong> Please click <strong>Sign In</strong> (top right) first so we can securely save new relatives to Firestore.";
+          reply.innerHTML = "<strong>Assistant:</strong> Sign in with Google first to save records to Firestore.";
           return;
         }
         const parts = text.slice(4).split(",").map(s => s.trim());
         const fullName = parts[0] || "New Relative";
         const city = parts[1] || "Pune, Maharashtra";
+        const yearNote = parts[2] ? ` (~${parts[2]})` : "";
         const masked = fullName.split(" ").map(w => w[0]).join(". ") + ".";
 
         try {
           await addDoc(collection(db, "members"), {
             name: fullName,
             masked,
-            relation: "Added by " + (currentUser.displayName || currentUser.email),
+            relation: "Added by " + (currentUser.displayName || currentUser.email) + yearNote,
             city,
             status: "Living",
             tag: "Pending Verify",
             addedBy: currentUser.uid,
             createdAt: serverTimestamp()
           });
-          reply.innerHTML = `<strong>Saved to Firestore:</strong> Added <em>${fullName}</em> (${city}) permanently! <strong>Next question:</strong> Who is ${fullName}'s father?`;
+          reply.innerHTML = `<strong>Saved to Firestore:</strong> Added <em>${fullName}</em> (${city}${yearNote}).`;
         } catch (e) {
           reply.innerHTML = `<strong>Save failed:</strong> ${e.message}`;
         }
       } else {
-        reply.innerHTML = `<strong>Assistant:</strong> Checked <em>"${text}"</em>. Try <code>add Amit Sambharam, Solapur</code> (saves to Firestore), <code>unmask</code>, or <code>mask</code>.`;
+        reply.innerHTML = `<strong>Assistant:</strong> Try <code>add Ramesh Sambharam, Pune, 1955</code>, <code>unmask</code>, or <code>mask</code>.`;
       }
       input.value = "";
     };
