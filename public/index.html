@@ -7,99 +7,95 @@
   <style>
     :root {
       --bg: #f5efe6; --surface: #fffdf9; --ink: #291d14; --muted: #6e5a4b;
-      --brass: #b45309; --maroon: #7c2d12; --sage: #15803d; --slate: #64748b;
+      --father-line: #b45309; --mother-line: #be185d; --ext-line: #64748b;
       --border: #e3d5c1; --male: #1d4ed8; --female: #be185d;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--ink); overflow: hidden; height: 100vh; display: flex; flex-direction: column; position: relative; }
-    body::before {
-      content: ""; position: fixed; inset: 0; pointer-events: none; opacity: 0.06; z-index: 0;
-      background-image: radial-gradient(circle at 50% 35%, #b45309 0, transparent 58%);
-    }
+    body { background: var(--bg); color: var(--ink); overflow: hidden; height: 100vh; display: flex; flex-direction: column; }
     header {
       background: linear-gradient(90deg, #4a190c, #7c2d12); color: #fff; padding: 10px 16px;
       display: flex; justify-content: space-between; align-items: center; gap: 10px; z-index: 30; flex-wrap: wrap;
     }
-    .brand h1 { font-size: 1rem; letter-spacing: 0.02em; }
-    .meta { font-size: 0.74rem; opacity: 0.88; }
+    .brand h1 { font-size: 1rem; }
+    .meta { font-size: 0.74rem; opacity: 0.9; }
     .controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .search-input { padding: 6px 12px; border-radius: 999px; border: none; font-size: 0.82rem; width: 170px; background: #fffdf9; color: var(--ink); }
-    .btn { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: #fffdf9; color: var(--ink); font-size: 0.78rem; font-weight: 600; cursor: pointer; text-decoration: none; }
-    .btn.primary { background: var(--brass); color: #fff; border-color: var(--brass); }
+    .btn { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: #fffdf9; color: var(--ink); font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+    .btn.primary { background: var(--father-line); color: #fff; border-color: var(--father-line); }
     .subbar {
       background: #efe5d5; border-bottom: 1px solid var(--border); padding: 6px 16px;
       display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.76rem; z-index: 25; flex-wrap: wrap;
     }
-    .pill { background: #fffdf9; border: 1px solid #d6b992; padding: 3px 10px; border-radius: 999px; cursor: pointer; font-size: 0.72rem; }
+    .legend { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 0.72rem; color: var(--muted); }
+    .swatch { width: 14px; height: 3px; display: inline-block; vertical-align: middle; margin-right: 4px; border-radius: 2px; }
+    .pill { background: #fffdf9; border: 1px solid #d6b992; padding: 3px 10px; border-radius: 999px; cursor: pointer; font-size: 0.72rem; font-weight: 600; }
     .stage-wrap { flex: 1; overflow: auto; padding: 24px 36px 110px; position: relative; z-index: 10; }
-    .stage { transform-origin: top center; transition: transform 0.14s ease; display: flex; flex-direction: column; align-items: center; gap: 18px; min-width: max-content; }
-    .band { width: 100%; border-top: 1px dashed #d6b992; padding-top: 14px; display: flex; flex-direction: column; align-items: center; }
-    .band-label { align-self: flex-start; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; margin-bottom: 8px; }
-    .row { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
+    .stage { transform-origin: top center; transition: transform 0.14s ease; position: relative; display: flex; flex-direction: column; align-items: center; gap: 22px; min-width: max-content; }
+    svg.edges { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; overflow: visible; }
+    .band { width: 100%; border-top: 1px dashed #d6b992; padding-top: 14px; display: flex; flex-direction: column; align-items: center; position: relative; z-index: 2; }
+    .band-label { align-self: flex-start; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; margin-bottom: 10px; }
+    .row { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
     .card {
-      width: 176px; background: var(--surface); border: 1.5px solid var(--male); border-radius: 14px;
+      width: 178px; background: var(--surface); border: 1.5px solid var(--male); border-radius: 14px;
       padding: 10px; position: relative; box-shadow: 0 4px 12px rgba(74,25,12,0.06);
     }
     .card.female { border-color: var(--female); }
-    .card.you { outline: 2.5px solid var(--brass); background: #fff8eb; }
-    .card.stub { border-style: dashed; opacity: 0.92; }
+    .card.extended { border-color: var(--ext-line); border-style: dashed; background: #f8fafc; }
+    .card.you { outline: 2.5px solid var(--father-line); background: #fff8eb; }
     .card-top { display: flex; gap: 8px; align-items: center; }
-    .avatar { width: 38px; height: 38px; border-radius: 999px; background: #f3e8d8; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.75rem; color: var(--maroon); overflow: hidden; flex-shrink: 0; }
+    .avatar { width: 38px; height: 38px; border-radius: 999px; background: #f3e8d8; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.75rem; color: #7c2d12; overflow: hidden; flex-shrink: 0; }
     .avatar img { width: 100%; height: 100%; object-fit: cover; }
     .name { font-size: 0.8rem; font-weight: 700; line-height: 1.2; }
     .sub { font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
-    .status-chip { display: inline-block; margin-top: 6px; font-size: 0.64rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
-    .alive { background: #dcfce7; color: var(--sage); }
+    .chip { display: inline-block; margin-top: 6px; font-size: 0.63rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
+    .alive { background: #dcfce7; color: #15803d; }
     .deceased { background: #e2e8f0; color: #334155; }
+    .ext-chip { background: #e2e8f0; color: #475569; margin-left: 4px; }
     .edit-btn { position: absolute; right: 8px; bottom: 8px; border: 1px solid var(--border); background: #fff; border-radius: 999px; padding: 2px 7px; font-size: 0.7rem; cursor: pointer; }
-    .drawer { display: none; position: fixed; left: 16px; bottom: 74px; max-width: 520px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px; box-shadow: 0 10px 28px rgba(0,0,0,0.14); z-index: 40; font-size: 0.82rem; }
-    .floating-zoom { position: fixed; right: 16px; bottom: 74px; z-index: 35; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
-    .floating-zoom button { width: 34px; height: 34px; border: none; background: transparent; cursor: pointer; font-weight: 700; border-bottom: 1px solid var(--border); }
-    .chat-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 1px solid var(--border); padding: 10px 14px; display: flex; gap: 8px; z-index: 45; }
-    .chat-bar input { flex: 1; padding: 10px 14px; border: 1px solid var(--border); border-radius: 999px; font-size: 0.88rem; }
-
     .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(41,29,20,0.55); z-index: 70; align-items: center; justify-content: center; padding: 16px; }
     .modal-backdrop.open { display: flex; }
-    .modal { width: 100%; max-width: 720px; max-height: 90vh; overflow: auto; background: var(--surface); border-radius: 18px; border: 1px solid var(--border); }
-    .modal-head { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; background: #f8f1e6; }
-    .modal-body { display: grid; grid-template-columns: 170px 1fr; }
-    @media (max-width: 640px) { .modal-body { grid-template-columns: 1fr; } }
-    .modal-nav { padding: 10px; border-right: 1px solid var(--border); display: flex; flex-direction: column; gap: 4px; background: #faf5ed; }
-    .nav-item { text-align: left; padding: 8px 10px; border-radius: 10px; border: none; background: transparent; font-size: 0.82rem; cursor: pointer; }
-    .nav-item.active { background: #fde68a; font-weight: 700; color: var(--maroon); }
-    .modal-form { padding: 16px 18px; }
-    .ai-box { background: #fff8eb; border: 1px solid #f59e0b; border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 0.8rem; color: #78350f; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
-    @media (max-width: 520px) { .grid-2 { grid-template-columns: 1fr; } }
-    label { display: block; font-size: 0.74rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
-    .field { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.84rem; background: #fff; }
-    .modal-foot { padding: 12px 18px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; background: #f8f1e6; }
+    .modal { width: 100%; max-width: 680px; max-height: 86vh; overflow: auto; background: var(--surface); border-radius: 18px; border: 1px solid var(--border); padding: 18px; }
+    .gotra-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; margin-top: 12px; }
+    .gotra-item { border: 1px solid var(--border); border-radius: 12px; padding: 10px; background: #fff; font-size: 0.78rem; }
+    .gotra-item.active { border-color: var(--father-line); background: #fff8eb; }
+    .chat-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 1px solid var(--border); padding: 10px 14px; display: flex; gap: 8px; z-index: 45; }
+    .chat-bar input { flex: 1; padding: 10px 14px; border: 1px solid var(--border); border-radius: 999px; font-size: 0.88rem; }
+    .floating-zoom { position: fixed; right: 16px; bottom: 74px; z-index: 35; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+    .floating-zoom button { width: 34px; height: 34px; border: none; background: transparent; cursor: pointer; font-weight: 700; border-bottom: 1px solid var(--border); }
   </style>
 </head>
 <body>
   <header>
     <div class="brand">
       <h1>Markandeya Rajavamsam</h1>
-      <div class="meta" id="statusMeta">Heritage Canvas • Connecting Firestore...</div>
+      <div class="meta" id="statusMeta">Heritage Canvas • Father/Mother Lines + Extended Gray Branches</div>
     </div>
     <div class="controls">
       <input id="searchBox" class="search-input" type="text" placeholder="Search member or city..." />
+      <button id="extToggle" class="btn" type="button">Extended: Shown</button>
       <button id="maskBtn" class="btn" type="button">Privacy: Masked</button>
       <button id="authBtn" class="btn primary" type="button">Sign In</button>
     </div>
   </header>
 
   <div class="subbar">
-    <div style="display:flex;gap:6px;flex-wrap:wrap;">
-      <span class="pill" data-rishi="markandeya">Markandeya &amp; Marudmati</span>
-      <span class="pill" data-rishi="bhavana">Bhavana Rishi (101 Gotras)</span>
-      <span class="pill" data-rishi="choukrila">Choukrila → Sambharam</span>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+      <span class="pill" id="openGotras">101 Gotras Directory</span>
+      <div class="legend">
+        <span><i class="swatch" style="background:var(--father-line)"></i>Father's line</span>
+        <span><i class="swatch" style="background:var(--mother-line)"></i>Mother's line</span>
+        <span><i class="swatch" style="background:var(--ext-line);border-top:1px dashed var(--ext-line);height:0;"></i>Extended / Affinity</span>
+      </div>
     </div>
     <span id="userLabel">Viewing as Guest</span>
   </div>
 
-  <div class="stage-wrap"><div class="stage" id="stage"></div></div>
-  <div class="drawer" id="drawer"></div>
+  <div class="stage-wrap" id="stageWrap">
+    <div class="stage" id="stage">
+      <svg class="edges" id="edges"></svg>
+      <div id="bands" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:18px;position:relative;z-index:2;"></div>
+    </div>
+  </div>
 
   <div class="floating-zoom">
     <button id="zoomIn" type="button">+</button>
@@ -108,115 +104,29 @@
   </div>
 
   <form class="chat-bar" id="cmdForm">
-    <input id="cmdInput" type="text" placeholder="Try: 'add Ramesh Sambharam, 1955, Pune, living' or 'unmask'..." />
+    <input id="cmdInput" type="text" placeholder="Try: 'unmask', 'mask', or 'add Ramesh Sambharam, 1955, Pune, living'..." />
     <button class="btn primary" type="submit">Apply</button>
   </form>
 
-  <!-- Edit Profile Modal -->
-  <div class="modal-backdrop" id="editModal">
-    <div class="modal" role="dialog" aria-modal="true">
-      <div class="modal-head">
+  <!-- 101 Gotras Modal -->
+  <div class="modal-backdrop" id="gotrasModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
         <div>
-          <strong id="modalTitle">Edit Lineage Record</strong>
-          <div class="meta" id="modalSub" style="color:var(--muted);">Living status, upward parent nodes &amp; sibling branches</div>
+          <strong>101 Gotras — Bhavana Rishi Lineage</strong>
+          <div class="meta" style="color:var(--muted);">Rooted in Sage Markandeya &amp; Marudmati • Active branch: Choukrila (Sambharam)</div>
         </div>
-        <button class="btn" type="button" id="closeModal">✕</button>
+        <button class="btn" id="closeGotras" type="button">✕</button>
       </div>
-      <div class="modal-body">
-        <div class="modal-nav">
-          <button class="nav-item active" data-sec="essentials" type="button">Essentials &amp; Status</button>
-          <button class="nav-item" data-sec="family" type="button">Parents &amp; Siblings</button>
-          <button class="nav-item" data-sec="social" type="button">Photo &amp; Socials</button>
-          <button class="nav-item" data-sec="notes" type="button">Work &amp; Tithi</button>
-        </div>
-        <form class="modal-form" id="editForm">
-          <div class="ai-box" id="aiQuestionBox"></div>
-
-          <div data-panel="essentials">
-            <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px;">
-              <div class="avatar" id="modalAvatar" style="width:58px;height:58px;">MR</div>
-              <div style="flex:1;"><label>Upload Photo</label><input class="field" id="fPhotoFile" type="file" accept="image/*" /></div>
-            </div>
-            <div class="grid-2">
-              <div><label>First &amp; Middle Name</label><input class="field" id="fFirst" type="text" /></div>
-              <div><label>Last Name / Surname</label><input class="field" id="fLast" type="text" /></div>
-            </div>
-            <div class="grid-2">
-              <div><label>Gender</label>
-                <select class="field" id="fSex"><option value="m">Male</option><option value="f">Female</option></select>
-              </div>
-              <div><label>Living Status</label>
-                <select class="field" id="fAlive">
-                  <option value="living">Living</option>
-                  <option value="deceased">Deceased</option>
-                </select>
-              </div>
-            </div>
-            <div class="grid-2">
-              <div><label>Years / Lifespan</label><input class="field" id="fYears" type="text" placeholder="e.g. 1982– or 1912–1955" /></div>
-              <div><label>Birthplace</label><input class="field" id="fCity" type="text" /></div>
-            </div>
-          </div>
-
-          <div data-panel="family" style="display:none;">
-            <div class="grid-2">
-              <div><label>Father's Name (Creates Node Above)</label><input class="field" id="fFather" type="text" placeholder="e.g. Venkappa Sambharam" /></div>
-              <div><label>Mother's Name (Creates Node Above)</label><input class="field" id="fMother" type="text" placeholder="e.g. Irava" /></div>
-            </div>
-            <div class="grid-2">
-              <div><label>Number of Brothers (Scaffolds Branch)</label><input class="field" id="fBrothers" type="number" min="0" max="15" value="0" /></div>
-              <div><label>Number of Sisters (Scaffolds Branch)</label><input class="field" id="fSisters" type="number" min="0" max="15" value="0" /></div>
-            </div>
-            <div class="grid-2">
-              <div><label>Gotra</label><input class="field" id="fGotra" type="text" value="Choukrila" /></div>
-              <div><label>Spouse Name</label><input class="field" id="fSpouse" type="text" /></div>
-            </div>
-          </div>
-
-          <div data-panel="social" style="display:none;">
-            <div class="grid-2">
-              <div><label>Direct Photo URL</label><input class="field" id="fPhotoUrl" type="url" placeholder="https://..." /></div>
-              <div><label>LinkedIn URL</label><input class="field" id="fLinkedin" type="url" placeholder="https://linkedin.com/in/..." /></div>
-            </div>
-            <div class="grid-2">
-              <div><label>Facebook URL</label><input class="field" id="fFacebook" type="url" placeholder="https://facebook.com/..." /></div>
-              <div style="display:flex;align-items:flex-end;gap:6px;">
-                <a class="btn" id="openLinkedin" target="_blank" rel="noopener">LinkedIn ↗</a>
-                <a class="btn" id="openFacebook" target="_blank" rel="noopener">Facebook ↗</a>
-              </div>
-            </div>
-          </div>
-
-          <div data-panel="notes" style="display:none;">
-            <div class="grid-2">
-              <div><label>Occupation</label><input class="field" id="fWork" type="text" /></div>
-              <div><label>Birth Tithi / Epoch</label><input class="field" id="fTithi" type="text" placeholder="e.g. Kartik Shukla Ashtami" /></div>
-            </div>
-            <div><label>Notes</label><textarea class="field" id="fNotes" rows="3"></textarea></div>
-          </div>
-        </form>
-      </div>
-      <div class="modal-foot">
-        <span class="meta" style="color:var(--muted);">Saving creates upward parent cards &amp; sibling stubs automatically.</span>
-        <div style="display:flex;gap:8px;">
-          <button class="btn" type="button" id="cancelModal">Cancel</button>
-          <button class="btn primary" type="button" id="saveModal">Save &amp; Build Branches</button>
-        </div>
-      </div>
+      <input id="gotraFilter" class="search-input" style="width:100%;margin-top:10px;border:1px solid var(--border);" placeholder="Filter gotra or Rishi (e.g. Choukrila, Kashyapa)..." />
+      <div class="gotra-grid" id="gotraGrid"></div>
     </div>
   </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
-    import { getFirestore, collection, addDoc, doc, setDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
-
-    const drawer = document.getElementById("drawer");
-    const showDrawer = (html) => {
-      drawer.style.display = "block";
-      drawer.innerHTML = html + ' <button class="btn" style="margin-left:8px;" type="button" id="closeDrawer">Close</button>';
-      document.getElementById("closeDrawer").onclick = () => { drawer.style.display = "none"; };
-    };
+    import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBjx9dJKemDKQ8g3AtL9Sa0ixmI8ICA94I",
@@ -227,246 +137,135 @@
       appId: "1:239629105111:web:5dcb191b16c1b07ac9bd92",
       measurementId: "G-R7VTDRY1TE"
     };
-
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
 
-    let isMasked = true, currentUser = null, zoom = 1, activeEditId = null, uploadedPhotoData = "";
-    let state = JSON.parse(localStorage.getItem("mr_tree_state_v2") || "null") || {
-      people: [
-        { id: "gp1", name: "Ranga Sambharam", masked: "R. Sambharam", sex: "m", alive: false, gen: -2, years: "1912–1955", city: "Solapur" },
-        { id: "gp2", name: "Rangava Sambharam", masked: "R. Sambharam", sex: "f", alive: false, gen: -2, years: "1921–2004", city: "Solapur" },
-        { id: "p1", name: "Ranganath Sambharam", masked: "R. Sambharam", sex: "m", alive: false, gen: -1, years: "1946–", city: "Solapur" },
-        { id: "p2", name: "Lata Sambharam", masked: "L. Sambharam", sex: "f", alive: true, gen: -1, years: "1952–", city: "Pune" },
-        { id: "me", name: "Rhushil Sambharam", masked: "R. Sambharam", sex: "m", alive: true, gen: 0, years: "1982–", city: "Pune", isYou: true },
-        { id: "sp", name: "Priyanka Sambharam", masked: "P. Sambharam", sex: "f", alive: true, gen: 0, years: "1986–", city: "Pune" },
-        { id: "k5", name: "Kruthika Sambharam", masked: "K. Sambharam", sex: "f", alive: true, gen: 1, years: "2019–", city: "Pune" }
-      ]
-    };
+    const featuredGotras = [
+      { rishi: "Choukrila", note: "Sambharam (Active)", active: true },
+      { rishi: "Kashyapa", note: "230+ house names" },
+      { rishi: "Vashishta", note: "340+ house names" },
+      { rishi: "Bharadwaja", note: "Major lineage" },
+      { rishi: "Mareecha", note: "260+ house names" },
+      { rishi: "Atri", note: "Puranic branch" },
+      { rishi: "Vishwamitra", note: "Puranic branch" },
+      { rishi: "Gautama", note: "Puranic branch" },
+      { rishi: "Jamadagni", note: "Bhargava gana" },
+      { rishi: "Agastya", note: "Southern lineage" }
+    ];
+    for (let i = featuredGotras.length + 1; i <= 101; i++) {
+      featuredGotras.push({ rishi: `Gotra Rishi #${i}`, note: "Scaffold slot — awaiting verification" });
+    }
 
-    const saveLocalState = () => localStorage.setItem("mr_tree_state_v2", JSON.stringify(state));
+    let isMasked = true, showExtended = true, currentUser = null, zoom = 1;
+    const people = [
+      { id: "gp_m", name: "Venkappa Sambharam", masked: "V. Sambharam", sex: "m", alive: false, gen: -2, years: "1912–1955", city: "Solapur", line: "father" },
+      { id: "gp_f", name: "Rangava Sambharam", masked: "R. Sambharam", sex: "f", alive: false, gen: -2, years: "1921–2004", city: "Solapur", line: "mother" },
+      { id: "p_m", name: "Ranganath Sambharam", masked: "R. Sambharam", sex: "m", alive: false, gen: -1, years: "1946–", city: "Solapur", fatherId: "gp_m", motherId: "gp_f", line: "father" },
+      { id: "p_f", name: "Lata Sambharam", masked: "L. Sambharam", sex: "f", alive: true, gen: -1, years: "1952–", city: "Pune", line: "mother" },
+      { id: "me", name: "Rhushil Sambharam", masked: "R. Sambharam", sex: "m", alive: true, gen: 0, years: "1982–", city: "Pune", fatherId: "p_m", motherId: "p_f", isYou: true, line: "father" },
+      { id: "sp", name: "Priyanka Sambharam", masked: "P. Sambharam", sex: "f", alive: true, gen: 0, years: "1986–", city: "Pune", extended: true, line: "extended" },
+      { id: "k1", name: "Kruthika Sambharam", masked: "K. Sambharam", sex: "f", alive: true, gen: 1, years: "2019–", city: "Pune", fatherId: "me", motherId: "sp", line: "father" }
+    ];
 
-    function cardHtml(p) {
-      const q = document.getElementById("searchBox").value.trim().toLowerCase();
-      const hit = q && (p.name.toLowerCase().includes(q) || (p.city || "").toLowerCase().includes(q));
-      const label = isMasked ? p.masked : p.name;
-      const initials = p.name.split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
-      const avatar = (p.photoData || p.photoUrl) ? `<img src="${p.photoData || p.photoUrl}" alt="${label}" />` : initials;
-      const aliveClass = p.alive ? "alive" : "deceased";
-      const aliveText = p.alive ? "Living" : "Deceased";
-      return `
-        <div class="card ${p.sex === 'f' ? 'female' : ''} ${p.isYou ? 'you' : ''} ${p.stub ? 'stub' : ''}" style="${hit ? 'outline:3px solid #0f766e;' : ''}">
-          <div class="card-top">
-            <div class="avatar">${avatar}</div>
-            <div>
-              <div class="name">${label}</div>
-              <div class="sub">${p.years || "Year N/A"} • ${p.city || "India"}</div>
-              ${p.isYou ? '<div class="sub" style="color:var(--brass);font-weight:700;">You • 2026</div>' : ''}
-            </div>
-          </div>
-          <span class="status-chip ${aliveClass}">${aliveText}</span>
-          <button class="edit-btn" type="button" data-edit="${p.id}">✎ Edit</button>
+    function renderGotras(filter = "") {
+      const q = filter.trim().toLowerCase();
+      const list = featuredGotras.filter(g => !q || g.rishi.toLowerCase().includes(q) || g.note.toLowerCase().includes(q));
+      document.getElementById("gotraGrid").innerHTML = list.slice(0, 36).map(g => `
+        <div class="gotra-item ${g.active ? 'active' : ''}">
+          <strong>${g.rishi}</strong>
+          <div class="meta" style="color:var(--muted);">${g.note}</div>
         </div>
-      `;
+      `).join("");
+    }
+
+    function drawEdges() {
+      const stage = document.getElementById("stage");
+      const svg = document.getElementById("edges");
+      const sRect = stage.getBoundingClientRect();
+      const paths = [];
+      const centerOf = (id, edge) => {
+        const el = stage.querySelector(`[data-id="${id}"]`);
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        return {
+          x: (r.left + r.width / 2 - sRect.left) / zoom,
+          y: (edge === "top" ? r.top : r.bottom) - sRect.top
+        };
+      };
+      people.forEach(p => {
+        if (!showExtended && p.extended) return;
+        const child = centerOf(p.id, "top");
+        if (!child) return;
+        [
+          { id: p.fatherId, color: "#b45309", dash: "" },
+          { id: p.motherId, color: "#be185d", dash: "" },
+          { id: p.extended ? "me" : null, color: "#64748b", dash: "5,4" }
+        ].forEach(link => {
+          if (!link.id) return;
+          const parent = centerOf(link.id, "bottom");
+          if (!parent) return;
+          const midY = (parent.y + child.y) / 2;
+          paths.push(`<path d="M ${parent.x} ${parent.y} L ${parent.x} ${midY} L ${child.x} ${midY} L ${child.x} ${child.y}" fill="none" stroke="${link.color}" stroke-width="2" ${link.dash ? `stroke-dasharray="${link.dash}"` : ""} />`);
+        });
+      });
+      svg.innerHTML = paths.join("");
     }
 
     function render() {
-      const gens = [...new Set(state.people.map(p => p.gen ?? 0))].sort((a, b) => a - b);
-      document.getElementById("stage").innerHTML = gens.map(g => {
-        const list = state.people.filter(p => (p.gen ?? 0) === g);
-        const title = g === 0 ? "Generation 0 (2026 Anchor)" : g < 0 ? `Ancestral Gen ${g}` : `Descendant Gen +${g}`;
-        return `<div class="band"><div class="band-label">${title} • ${list.length}</div><div class="row">${list.map(cardHtml).join("")}</div></div>`;
+      const q = document.getElementById("searchBox").value.trim().toLowerCase();
+      const visible = people.filter(p => showExtended || !p.extended);
+      const gens = [...new Set(visible.map(p => p.gen))].sort((a, b) => a - b);
+      document.getElementById("bands").innerHTML = gens.map(g => {
+        const list = visible.filter(p => p.gen === g);
+        const label = g === 0 ? "Generation 0 (2026 Anchor)" : g < 0 ? `Ancestral Gen ${g}` : `Descendant Gen +${g}`;
+        return `<div class="band"><div class="band-label">${label}</div><div class="row">${list.map(p => {
+          const hit = q && (p.name.toLowerCase().includes(q) || p.city.toLowerCase().includes(q));
+          const text = isMasked ? p.masked : p.name;
+          const initials = p.name.split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
+          return `<div class="card ${p.sex === 'f' ? 'female' : ''} ${p.extended ? 'extended' : ''} ${p.isYou ? 'you' : ''}" data-id="${p.id}" style="${hit ? 'outline:3px solid #0f766e;' : ''}"><div class="card-top"><div class="avatar">${initials}</div><div><div class="name">${text}</div><div class="sub">${p.years} • ${p.city}</div>${p.isYou ? '<div class="sub" style="color:#b45309;font-weight:700;">You • 2026</div>' : ''}</div></div><span class="chip ${p.alive ? 'alive' : 'deceased'}">${p.alive ? 'Living' : 'Deceased'}</span>${p.extended ? '<span class="chip ext-chip">Extended</span>' : ''}</div>`;
+        }).join("")}</div></div>`;
       }).join("");
       document.getElementById("maskBtn").textContent = isMasked ? "Privacy: Masked" : "Privacy: Unmasked";
+      document.getElementById("extToggle").textContent = showExtended ? "Extended: Shown" : "Extended: Hidden";
+      requestAnimationFrame(drawEdges);
     }
 
-    function openEdit(id) {
-      const p = state.people.find(x => x.id === id);
-      if (!p) return;
-      activeEditId = id;
-      uploadedPhotoData = p.photoData || "";
-      const parts = p.name.trim().split(/\s+/);
-      const last = parts.length > 1 ? parts.pop() : "";
-      const first = parts.join(" ");
-
-      document.getElementById("modalTitle").textContent = `Edit — ${isMasked ? p.masked : p.name}`;
-      document.getElementById("fFirst").value = p.firstName ?? first;
-      document.getElementById("fLast").value = p.lastName ?? last;
-      document.getElementById("fSex").value = p.sex || "m";
-      document.getElementById("fAlive").value = p.alive ? "living" : "deceased";
-      document.getElementById("fYears").value = p.years || "";
-      document.getElementById("fCity").value = p.city || "";
-      document.getElementById("fFather").value = p.father || "";
-      document.getElementById("fMother").value = p.mother || "";
-      document.getElementById("fBrothers").value = p.brothers || 0;
-      document.getElementById("fSisters").value = p.sisters || 0;
-      document.getElementById("fGotra").value = p.gotra || "Choukrila";
-      document.getElementById("fSpouse").value = p.spouse || "";
-      document.getElementById("fPhotoUrl").value = p.photoUrl || "";
-      document.getElementById("fLinkedin").value = p.linkedin || "";
-      document.getElementById("fFacebook").value = p.facebook || "";
-      document.getElementById("fWork").value = p.work || "";
-      document.getElementById("fTithi").value = p.tithi || "";
-      document.getElementById("fNotes").value = p.notes || "";
-      document.getElementById("modalAvatar").innerHTML = (p.photoData || p.photoUrl) ? `<img src="${p.photoData || p.photoUrl}" />` : p.name.slice(0,2).toUpperCase();
-      document.getElementById("openLinkedin").href = p.linkedin || "https://www.linkedin.com";
-      document.getElementById("openFacebook").href = p.facebook || "https://www.facebook.com";
-
-      document.getElementById("aiQuestionBox").innerHTML =
-        `<strong>AI Branch Prompt:</strong> Is <strong>${isMasked ? p.masked : p.name}</strong> living or deceased? Enter their <strong>Father/Mother</strong> to create cards <em>above</em> them, and set <strong>Brothers/Sisters</strong> in <em>Parents &amp; Siblings</em> to scaffold branches automatically.`;
-
-      document.querySelectorAll(".nav-item").forEach((b, i) => b.classList.toggle("active", i === 0));
-      document.querySelectorAll("[data-panel]").forEach((el, i) => el.style.display = i === 0 ? "block" : "none");
-      document.getElementById("editModal").classList.add("open");
-    }
-
-    document.querySelectorAll(".nav-item").forEach(b => {
-      b.onclick = () => {
-        document.querySelectorAll(".nav-item").forEach(x => x.classList.remove("active"));
-        b.classList.add("active");
-        document.querySelectorAll("[data-panel]").forEach(el => el.style.display = el.dataset.panel === b.dataset.sec ? "block" : "none");
-      };
-    });
-    document.getElementById("fPhotoFile").onchange = (e) => {
-      const f = e.target.files?.[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = () => { uploadedPhotoData = String(r.result || ""); document.getElementById("modalAvatar").innerHTML = `<img src="${uploadedPhotoData}" />`; };
-      r.readAsDataURL(f);
-    };
-    document.getElementById("closeModal").onclick = () => document.getElementById("editModal").classList.remove("open");
-    document.getElementById("cancelModal").onclick = () => document.getElementById("editModal").classList.remove("open");
-
-    document.getElementById("saveModal").onclick = async () => {
-      const p = state.people.find(x => x.id === activeEditId);
-      if (!p) return;
-      const first = document.getElementById("fFirst").value.trim();
-      const last = document.getElementById("fLast").value.trim();
-      const fullName = `${first} ${last}`.trim() || p.name;
-      const masked = fullName.split(/\s+/).map(w => w[0] ? w[0].toUpperCase() + "." : "").join(" ");
-      const alive = document.getElementById("fAlive").value === "living";
-      const father = document.getElementById("fFather").value.trim();
-      const mother = document.getElementById("fMother").value.trim();
-      const brothers = Math.max(0, Number(document.getElementById("fBrothers").value || 0));
-      const sisters = Math.max(0, Number(document.getElementById("fSisters").value || 0));
-
-      Object.assign(p, {
-        firstName: first, lastName: last, name: fullName, masked, alive, stub: false,
-        sex: document.getElementById("fSex").value,
-        years: document.getElementById("fYears").value.trim(),
-        city: document.getElementById("fCity").value.trim(),
-        father, mother, brothers, sisters,
-        gotra: document.getElementById("fGotra").value.trim(),
-        spouse: document.getElementById("fSpouse").value.trim(),
-        photoUrl: document.getElementById("fPhotoUrl").value.trim(),
-        photoData: uploadedPhotoData,
-        linkedin: document.getElementById("fLinkedin").value.trim(),
-        facebook: document.getElementById("fFacebook").value.trim(),
-        work: document.getElementById("fWork").value.trim(),
-        tithi: document.getElementById("fTithi").value.trim(),
-        notes: document.getElementById("fNotes").value.trim()
-      });
-
-      const parentGen = (p.gen ?? 0) - 1;
-      const addParentIfMissing = (parentName, sex) => {
-        if (!parentName) return;
-        const exists = state.people.some(x => x.name.toLowerCase() === parentName.toLowerCase() && x.gen === parentGen);
-        if (!exists) {
-          state.people.push({
-            id: `par_${Date.now()}_${sex}`,
-            name: parentName,
-            masked: parentName.split(/\s+/).map(w => w[0] ? w[0].toUpperCase() + "." : "").join(" "),
-            sex, alive: false, gen: parentGen, city: p.city || "India"
-          });
-        }
-      };
-      addParentIfMissing(father, "m");
-      addParentIfMissing(mother, "f");
-
-      const addSiblings = (count, sex, label) => {
-        const existing = state.people.filter(x => x.siblingOf === p.id && x.sex === sex).length;
-        for (let i = existing + 1; i <= count; i++) {
-          state.people.push({
-            id: `sib_${p.id}_${sex}_${i}`,
-            name: `${label} ${i} (${last || fullName})`,
-            masked: `${label[0]}. ${last || "S."}`,
-            sex, alive: true, stub: true, siblingOf: p.id, gen: p.gen ?? 0, city: p.city || "India"
-          });
-        }
-      };
-      addSiblings(brothers, "m", "Brother");
-      addSiblings(sisters, "f", "Sister");
-
-      saveLocalState();
-      render();
-      document.getElementById("editModal").classList.remove("open");
-
-      if (currentUser) {
-        try { await setDoc(doc(db, "memberProfiles", p.id), { ...p, updatedBy: currentUser.uid, updatedAt: serverTimestamp() }, { merge: true }); }
-        catch (_) {}
-      }
-      showDrawer(`Updated <strong>${fullName}</strong> (${alive ? "Living" : "Deceased"}) • Parents placed at Gen ${parentGen} • ${brothers}B / ${sisters}S branches ready.`);
-    };
-
-    document.getElementById("stage").onclick = (e) => {
-      const btn = e.target.closest("[data-edit]");
-      if (btn) openEdit(btn.dataset.edit);
-    };
+    document.getElementById("openGotras").onclick = () => { renderGotras(); document.getElementById("gotrasModal").classList.add("open"); };
+    document.getElementById("closeGotras").onclick = () => document.getElementById("gotrasModal").classList.remove("open");
+    document.getElementById("gotraFilter").oninput = (e) => renderGotras(e.target.value);
+    document.getElementById("extToggle").onclick = () => { showExtended = !showExtended; render(); };
     document.getElementById("maskBtn").onclick = () => { isMasked = !isMasked; render(); };
     document.getElementById("searchBox").oninput = render;
-    document.getElementById("zoomIn").onclick = () => { zoom = Math.min(1.6, +(zoom + 0.12).toFixed(2)); document.getElementById("stage").style.transform = `scale(${zoom})`; };
-    document.getElementById("zoomOut").onclick = () => { zoom = Math.max(0.55, +(zoom - 0.12).toFixed(2)); document.getElementById("stage").style.transform = `scale(${zoom})`; };
-    document.getElementById("zoomReset").onclick = () => { zoom = 1; document.getElementById("stage").style.transform = "scale(1)"; };
-    document.querySelectorAll(".pill").forEach(el => {
-      const info = {
-        markandeya: "Sage Markandeya & Marudmati (Root Puranic lineage).",
-        bhavana: "Bhavana Rishi (101 Gotra progenitor).",
-        choukrila: "Choukrila Rishi (Sambharam surname branch)."
-      };
-      el.onclick = () => showDrawer(`<strong>${el.textContent}:</strong> ${info[el.dataset.rishi]}`);
-    });
-    document.getElementById("authBtn").onclick = async () => {
-      if (currentUser) await signOut(auth);
-      else { try { await signInWithPopup(auth, provider); } catch (e) { await signInWithRedirect(auth, provider); } }
-    };
+    document.getElementById("zoomIn").onclick = () => { zoom = Math.min(1.5, +(zoom + 0.1).toFixed(2)); document.getElementById("stage").style.transform = `scale(${zoom})`; drawEdges(); };
+    document.getElementById("zoomOut").onclick = () => { zoom = Math.max(0.6, +(zoom - 0.1).toFixed(2)); document.getElementById("stage").style.transform = `scale(${zoom})`; drawEdges(); };
+    document.getElementById("zoomReset").onclick = () => { zoom = 1; document.getElementById("stage").style.transform = "scale(1)"; drawEdges(); };
+    window.addEventListener("resize", drawEdges);
     document.getElementById("cmdForm").onsubmit = async (e) => {
       e.preventDefault();
       const inp = document.getElementById("cmdInput");
-      const text = inp.value.trim();
-      if (!text) return;
-      const lower = text.toLowerCase();
-      if (lower === "unmask") { isMasked = false; render(); inp.value = ""; return; }
-      if (lower === "mask") { isMasked = true; render(); inp.value = ""; return; }
-      if (lower.startsWith("add ")) {
-        const [name, years, city, status] = text.slice(4).split(",").map(s => s.trim());
-        const alive = (status || "living").toLowerCase() !== "deceased";
-        const newPerson = {
-          id: `m_${Date.now()}`, name: name || "New Member",
-          masked: (name || "M.").split(/\s+/).map(w => w[0] ? w[0].toUpperCase() + "." : "").join(" "),
-          sex: "m", alive, gen: 0, years: years || "2026", city: city || "Pune"
-        };
-        state.people.push(newPerson);
-        saveLocalState();
+      const v = inp.value.trim().toLowerCase();
+      if (v === "unmask") { isMasked = false; render(); inp.value = ""; return; }
+      if (v === "mask") { isMasked = true; render(); inp.value = ""; return; }
+      if (inp.value.trim().toLowerCase().startsWith("add ")) {
+        const [name, years, city, st] = inp.value.trim().slice(4).split(",").map(s => s.trim());
+        people.push({ id: `u_${Date.now()}`, name: name || "Member", masked: "M.", sex: "m", alive: (st || "living") !== "deceased", gen: 0, years: years || "2026", city: city || "Pune", fatherId: "me", line: "father" });
         render();
-        if (currentUser) await addDoc(collection(db, "members"), { ...newPerson, addedBy: currentUser.uid, createdAt: serverTimestamp() });
-        showDrawer(`Added <strong>${newPerson.name}</strong> (${alive ? "Living" : "Deceased"}).`);
+        if (currentUser) await addDoc(collection(db, "members"), { name, years, city, addedBy: currentUser.uid, createdAt: serverTimestamp() });
         inp.value = "";
       }
+    };
+    document.getElementById("authBtn").onclick = async () => {
+      if (currentUser) await signOut(auth);
+      else { try { await signInWithPopup(auth, provider); } catch (_) { await signInWithRedirect(auth, provider); } }
     };
     onAuthStateChanged(auth, (u) => {
       currentUser = u;
       document.getElementById("authBtn").textContent = u ? "Sign Out" : "Sign In";
       document.getElementById("userLabel").textContent = u ? `Signed in: ${u.displayName || u.email}` : "Viewing as Guest";
     });
-    onSnapshot(query(collection(db, "members"), orderBy("createdAt", "asc")), () => {
-      document.getElementById("statusMeta").textContent = `Heritage Canvas • ${state.people.length} members • Live Firestore`;
-      render();
-    }, () => {
-      document.getElementById("statusMeta").textContent = `Heritage Canvas • ${state.people.length} members • Local/Offline`;
-      render();
-    });
+    onSnapshot(query(collection(db, "members"), orderBy("createdAt", "asc")), () => render(), () => render());
     render();
   </script>
 </body>
