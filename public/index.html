@@ -19,17 +19,19 @@
     body { background: var(--bg); color: var(--text); padding-bottom: 92px; }
     header {
       background: linear-gradient(135deg, #7c2d12, #9a3412);
-      color: #fff; padding: 16px; position: sticky; top: 0; z-index: 20;
+      color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 20;
       box-shadow: 0 2px 10px rgba(0,0,0,0.12);
     }
-    .header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     h1 { font-size: 1.15rem; font-weight: 700; }
-    .subtitle { font-size: 0.78rem; opacity: 0.9; margin-top: 2px; }
+    .subtitle { font-size: 0.76rem; opacity: 0.9; margin-top: 2px; }
+    .header-actions { display: flex; gap: 6px; align-items: center; }
     .toggle-btn {
       background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4);
-      color: #fff; padding: 6px 12px; border-radius: 999px; font-size: 0.75rem;
+      color: #fff; padding: 6px 11px; border-radius: 999px; font-size: 0.74rem;
       cursor: pointer; font-weight: 600; white-space: nowrap;
     }
+    .toggle-btn.auth { background: #fff; color: var(--primary); border-color: #fff; }
     .tabs {
       display: flex; gap: 8px; padding: 12px 16px; background: #fff;
       border-bottom: 1px solid var(--border); overflow-x: auto;
@@ -44,16 +46,14 @@
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
       padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.04);
     }
-    .node {
-      border-left: 3px solid var(--primary); padding-left: 14px; margin: 12px 0;
-    }
+    .node { border-left: 3px solid var(--primary); padding-left: 14px; margin: 12px 0; }
     .node-box {
       background: #fffaf5; border: 1px solid #fed7aa; border-radius: 10px;
       padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
     .node-box.gap {
       background: #f3f4f6; border: 1.5px dashed #9ca3af; color: #4b5563;
-      font-size: 0.85rem; text-align: center; justify-content: center;
+      font-size: 0.84rem; text-align: center; justify-content: center;
     }
     .badge {
       font-size: 0.7rem; padding: 3px 8px; border-radius: 999px;
@@ -72,8 +72,11 @@
     }
     .chat-log {
       display: none; background: #fff; border: 1px solid var(--border);
-      border-radius: 12px; padding: 12px; margin-bottom: 12px; font-size: 0.88rem;
-      line-height: 1.45;
+      border-radius: 12px; padding: 12px; margin-bottom: 12px; font-size: 0.88rem; line-height: 1.45;
+    }
+    .status-bar {
+      font-size: 0.75rem; color: var(--muted); margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center;
     }
     .chat-bar {
       position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
@@ -99,17 +102,24 @@
         <h1>Markandeya Rajavamsam</h1>
         <div class="subtitle">101 Gotras • Choukrila Rishi • Sambharam Branch</div>
       </div>
-      <button id="maskBtn" class="toggle-btn" onclick="toggleMask()">Privacy: Masked</button>
+      <div class="header-actions">
+        <button id="maskBtn" class="toggle-btn" onclick="window.toggleMask()">Privacy: Masked</button>
+        <button id="authBtn" class="toggle-btn auth" onclick="window.handleAuth()">Sign In</button>
+      </div>
     </div>
   </header>
 
   <div class="tabs">
-    <button class="tab active" onclick="switchTab('tree', this)">Lineage Tree</button>
-    <button class="tab" onclick="switchTab('map', this)">World Map</button>
-    <button class="tab" onclick="switchTab('gotras', this)">101 Gotras</button>
+    <button class="tab active" onclick="window.switchTab('tree', this)">Lineage Tree</button>
+    <button class="tab" onclick="window.switchTab('map', this)">World Map</button>
+    <button class="tab" onclick="window.switchTab('gotras', this)">101 Gotras</button>
   </div>
 
   <main>
+    <div class="status-bar">
+      <span id="dbStatus">Connecting to Firestore...</span>
+      <span id="userLabel">Viewing as Guest</span>
+    </div>
     <div id="aiReply" class="chat-log"></div>
 
     <!-- TREE VIEW -->
@@ -143,9 +153,8 @@
 
             <div class="node">
               <div class="node-box gap">
-                <span>⋮ Generation Gap Explorer: Unmapped links between Choukrila Rishi and 1800s ancestors — enter grandparents to bridge!</span>
+                <span>⋮ Generation Gap Explorer: Unmapped links between Choukrila Rishi and 1800s ancestors — sign in &amp; add grandparents to bridge!</span>
               </div>
-
               <div class="node" id="livingBranch"></div>
             </div>
           </div>
@@ -166,7 +175,7 @@
       <div class="card">
         <h3 style="font-size:0.95rem;margin-bottom:8px;">Featured Gotra Rishis</h3>
         <p style="font-size:0.84rem;color:var(--muted);margin-bottom:10px;">
-          Search any surname in the Gemini bar below to check its gotra mapping.
+          Search any surname in the bottom bar to check its gotra mapping.
         </p>
         <div class="map-row"><strong>Choukrila Rishi</strong><span class="badge green">Sambharam</span></div>
         <div class="map-row"><strong>Vashishta Rishi</strong><span class="badge">340+ house names</span></div>
@@ -178,58 +187,119 @@
   </main>
 
   <div class="chat-bar">
-    <input id="aiInput" type="text" placeholder="Ask Gemini: 'add Ramesh Sambharam, Pune' or 'unmask'..." onkeydown="if(event.key==='Enter') handleAI()" />
-    <button class="send-btn" onclick="handleAI()">Ask</button>
+    <input id="aiInput" type="text" placeholder="Try: 'add Ramesh Sambharam, Pune' or 'unmask'..." onkeydown="if(event.key==='Enter') window.handleAI()" />
+    <button class="send-btn" onclick="window.handleAI()">Ask</button>
   </div>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+    import {
+      getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
+    import {
+      getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBjx9dJKemDKQ8g3AtL9Sa0ixmI8ICA94I",
+      authDomain: "markandeya-rajavamsam.firebaseapp.com",
+      projectId: "markandeya-rajavamsam",
+      storageBucket: "markandeya-rajavamsam.firebasestorage.app",
+      messagingSenderId: "239629105111",
+      appId: "1:239629105111:web:5dcb191b16c1b07ac9bd92",
+      measurementId: "G-R7VTDRY1TE"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+
     let isMasked = true;
-    const members = [
+    let currentUser = null;
+
+    const defaultMembers = [
       { name: "Ranganath Sambharam", masked: "R. Sambharam", relation: "Father / Ancestor", city: "Solapur, Maharashtra", status: "Ancestral", tag: "Core Lineage" },
       { name: "Rhushil R. Sambharam", masked: "R. S.", relation: "Self / Tree Admin", city: "Pune, Maharashtra", status: "Living", tag: "Core Lineage" },
       { name: "Priyanka Sambharam", masked: "P. S.", relation: "Spouse", city: "Pune, Maharashtra", status: "Living", tag: "Extended / Affinity" },
       { name: "Kruthika Sambharam", masked: "K. S.", relation: "Daughter", city: "Pune, Maharashtra", status: "Living", tag: "Core Lineage" }
     ];
+    let members = [...defaultMembers];
 
     function render() {
-      const branch = document.getElementById("livingBranch");
-      branch.innerHTML = members.map(m => `
+      document.getElementById("livingBranch").innerHTML = members.map(m => `
         <div class="node-box" style="margin-bottom:8px;">
           <div>
             <strong>${isMasked ? m.masked : m.name}</strong><br>
-            <span style="font-size:0.78rem;color:var(--muted)">${m.relation} • ${m.city} • ${m.tag}</span>
+            <span style="font-size:0.78rem;color:var(--muted)">${m.relation || "Member"} • ${m.city || "India"} • ${m.tag || "Lineage"}</span>
           </div>
-          <span class="badge ${m.status === 'Living' ? 'green' : 'gray'}">${m.status}</span>
+          <span class="badge ${m.status === 'Living' ? 'green' : 'gray'}">${m.status || "Living"}</span>
         </div>
       `).join("");
 
-      const mapList = document.getElementById("mapList");
-      mapList.innerHTML = members.map(m => `
+      document.getElementById("mapList").innerHTML = members.map(m => `
         <div class="map-row">
           <div>
             <strong>${isMasked ? m.masked : m.name}</strong><br>
-            <span style="font-size:0.78rem;color:var(--muted)">${m.city} (${m.status})</span>
+            <span style="font-size:0.78rem;color:var(--muted)">${m.city || "India"} (${m.status || "Living"})</span>
           </div>
-          <a class="map-link" target="_blank" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(m.city)}">Google Map ↗</a>
+          <a class="map-link" target="_blank" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(m.city || 'India')}">Google Map ↗</a>
         </div>
       `).join("");
 
       document.getElementById("maskBtn").textContent = isMasked ? "Privacy: Masked" : "Privacy: Unmasked";
     }
 
-    function toggleMask() {
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      const btn = document.getElementById("authBtn");
+      const label = document.getElementById("userLabel");
+      if (user) {
+        btn.textContent = "Sign Out";
+        label.textContent = `Signed in: ${user.displayName || user.email}`;
+      } else {
+        btn.textContent = "Sign In";
+        label.textContent = "Viewing as Guest";
+      }
+    });
+
+    const q = query(collection(db, "members"), orderBy("createdAt", "asc"));
+    onSnapshot(q, (snapshot) => {
+      const liveDocs = snapshot.docs.map(doc => doc.data());
+      members = [...defaultMembers, ...liveDocs];
+      document.getElementById("dbStatus").textContent = `Live Firestore connected • ${liveDocs.length} saved`;
+      render();
+    }, (err) => {
+      document.getElementById("dbStatus").textContent = "Read locked — deploy firestore.rules to sync";
+      console.warn(err);
+      render();
+    });
+
+    window.handleAuth = async () => {
+      if (currentUser) {
+        await signOut(auth);
+      } else {
+        try {
+          await signInWithPopup(auth, provider);
+        } catch (e) {
+          alert("Sign-in cancelled or blocked: " + e.message);
+        }
+      }
+    };
+
+    window.toggleMask = () => {
       isMasked = !isMasked;
       render();
-    }
+    };
 
-    function switchTab(id, btn) {
+    window.switchTab = (id, btn) => {
       document.querySelectorAll("section").forEach(s => s.classList.add("hidden"));
       document.getElementById("tab-" + id).classList.remove("hidden");
       document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
       btn.classList.add("active");
-    }
+    };
 
-    function handleAI() {
+    window.handleAI = async () => {
       const input = document.getElementById("aiInput");
       const text = input.value.trim();
       if (!text) return;
@@ -240,24 +310,41 @@
       if (lower.includes("unmask") || lower.includes("show names")) {
         isMasked = false;
         render();
-        reply.innerHTML = "<strong>Gemini AI:</strong> Switched to <em>Unmasked</em> view. All family names are now visible.";
+        reply.innerHTML = "<strong>Assistant:</strong> Switched to <em>Unmasked</em> view.";
       } else if (lower.includes("mask") || lower.includes("hide")) {
         isMasked = true;
         render();
-        reply.innerHTML = "<strong>Gemini AI:</strong> Privacy set to <em>Masked</em> default. Only initials and cities are shown.";
+        reply.innerHTML = "<strong>Assistant:</strong> Privacy set to <em>Masked</em> default.";
       } else if (lower.startsWith("add ")) {
-        const clean = text.slice(4).split(",").map(s => s.trim());
-        const fullName = clean[0] || "New Relative";
-        const city = clean[1] || "Pune, Maharashtra";
-        const initials = fullName.split(" ").map(w => w[0]).join(". ") + ".";
-        members.push({ name: fullName, masked: initials, relation: "Added via Gemini", city, status: "Living", tag: "Pending Verify" });
-        render();
-        reply.innerHTML = `<strong>Gemini AI:</strong> Added <em>${fullName}</em> (${city}) to the Sambharam branch! <strong>Probing question:</strong> Who is ${fullName}'s father, and is this from the core Choukrila gotra or an extended branch?`;
+        if (!currentUser) {
+          reply.innerHTML = "<strong>Assistant:</strong> Please click <strong>Sign In</strong> (top right) first so we can securely save new relatives to Firestore.";
+          return;
+        }
+        const parts = text.slice(4).split(",").map(s => s.trim());
+        const fullName = parts[0] || "New Relative";
+        const city = parts[1] || "Pune, Maharashtra";
+        const masked = fullName.split(" ").map(w => w[0]).join(". ") + ".";
+
+        try {
+          await addDoc(collection(db, "members"), {
+            name: fullName,
+            masked,
+            relation: "Added by " + (currentUser.displayName || currentUser.email),
+            city,
+            status: "Living",
+            tag: "Pending Verify",
+            addedBy: currentUser.uid,
+            createdAt: serverTimestamp()
+          });
+          reply.innerHTML = `<strong>Saved to Firestore:</strong> Added <em>${fullName}</em> (${city}) permanently! <strong>Next question:</strong> Who is ${fullName}'s father?`;
+        } catch (e) {
+          reply.innerHTML = `<strong>Save failed:</strong> ${e.message}`;
+        }
       } else {
-        reply.innerHTML = `<strong>Gemini AI (Demo Mode):</strong> I checked <em>"${text}"</em> against the Markandeya tree. Try typing <code>add Amit Sambharam, Solapur</code>, <code>unmask</code>, or <code>mask</code> to test live updates.`;
+        reply.innerHTML = `<strong>Assistant:</strong> Checked <em>"${text}"</em>. Try <code>add Amit Sambharam, Solapur</code> (saves to Firestore), <code>unmask</code>, or <code>mask</code>.`;
       }
       input.value = "";
-    }
+    };
 
     render();
   </script>
