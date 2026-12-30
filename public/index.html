@@ -6,141 +6,70 @@
   <title>Markandeya Rajavamsam — Family View</title>
   <style>
     :root {
-      --bg: #f6f7f9;
-      --card: #ffffff;
-      --primary: #7c2d12;
-      --gold: #b45309;
-      --male: #0284c7;
-      --female: #e11d48;
-      --line: #94a3b8;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
+      --bg: #f6f7f9; --card: #ffffff; --primary: #7c2d12; --gold: #b45309;
+      --male: #0284c7; --female: #e11d48; --line: #94a3b8; --text: #1e293b;
+      --muted: #64748b; --border: #e2e8f0;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body {
-      background: var(--bg); color: var(--text); padding-bottom: 84px;
-      overflow: hidden; height: 100vh; display: flex; flex-direction: column;
-      position: relative;
+      background: var(--bg); color: var(--text); overflow: hidden; height: 100vh;
+      display: flex; flex-direction: column; position: relative;
     }
     body::before {
-      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.05;
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.06;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cpath fill='%23b45309' d='M200 35C145 110 95 175 95 245a105 105 0 0 0 210 0c0-70-50-135-105-210zm0 85v235m0-155-55-45m55 85 65-55m-65 15-45 35'/%3E%3C/svg%3E");
       background-repeat: no-repeat; background-position: center; background-size: 460px;
     }
     header {
-      background: #fff; border-bottom: 1px solid var(--border);
-      padding: 10px 16px; display: flex; justify-content: space-between; align-items: center;
-      gap: 10px; z-index: 30; flex-wrap: wrap;
+      background: #fff; border-bottom: 1px solid var(--border); padding: 10px 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; z-index: 30; flex-wrap: wrap;
     }
     .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-badge {
-      background: linear-gradient(135deg, #7c2d12, #b45309); color: #fff;
-      font-weight: 700; font-size: 0.8rem; padding: 6px 10px; border-radius: 8px;
-    }
+    .brand-badge { background: linear-gradient(135deg, #7c2d12, #b45309); color: #fff; font-weight: 700; font-size: 0.8rem; padding: 6px 10px; border-radius: 8px; }
     h1 { font-size: 1rem; font-weight: 700; }
     .meta { font-size: 0.75rem; color: var(--muted); }
     .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .search-input {
-      padding: 6px 12px; border: 1px solid var(--border); border-radius: 8px;
-      font-size: 0.82rem; width: 170px; outline: none; background: #f8fafc;
-    }
-    .btn {
-      padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border);
-      background: #fff; font-size: 0.8rem; font-weight: 600; cursor: pointer; color: var(--text);
-    }
+    .search-input { padding: 6px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.82rem; width: 170px; background: #f8fafc; }
+    .btn { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-size: 0.8rem; font-weight: 600; cursor: pointer; color: var(--text); }
     .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
     .subbar {
       background: #fffbeb; border-bottom: 1px solid #fde68a; padding: 6px 16px;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      font-size: 0.76rem; color: #78350f; z-index: 25; flex-wrap: wrap;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.76rem; color: #78350f; z-index: 25; flex-wrap: wrap;
     }
     .rishi-pills { display: flex; gap: 6px; flex-wrap: wrap; }
-    .pill {
-      background: #fff; border: 1px solid #fcd34d; padding: 2px 8px; border-radius: 999px;
-      font-size: 0.72rem; cursor: pointer;
-    }
-    .stage-wrap {
-      flex: 1; overflow: auto; position: relative; z-index: 10; padding: 28px 40px 120px;
-    }
-    .stage {
-      transform-origin: top center; transition: transform 0.14s ease;
-      display: flex; flex-direction: column; align-items: center; min-width: max-content;
-    }
-    .gen-row {
-      display: flex; justify-content: center; align-items: flex-start; gap: 36px; position: relative;
-    }
+    .pill { background: #fff; border: 1px solid #fcd34d; padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; cursor: pointer; }
+    .stage-wrap { flex: 1; overflow: auto; position: relative; z-index: 10; padding: 28px 40px 120px; }
+    .stage { transform-origin: top center; transition: transform 0.14s ease; display: flex; flex-direction: column; align-items: center; min-width: max-content; }
+    .gen-row { display: flex; justify-content: center; align-items: flex-start; gap: 36px; position: relative; }
     .couple-cluster { display: flex; flex-direction: column; align-items: center; position: relative; }
     .couple-cards { display: flex; align-items: stretch; position: relative; }
     .ring-badge {
-      position: absolute; top: -11px; left: 50%; transform: translateX(-50%);
-      background: #fef3c7; border: 1.5px solid #f59e0b; color: #92400e;
-      width: 22px; height: 22px; border-radius: 999px; display: flex; align-items: center;
-      justify-content: center; font-size: 0.7rem; font-weight: 700; z-index: 4;
+      position: absolute; top: -11px; left: 50%; transform: translateX(-50%); background: #fef3c7; border: 1.5px solid #f59e0b; color: #92400e;
+      width: 22px; height: 22px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; z-index: 4;
     }
     .person-card {
-      width: 148px; background: var(--card); border: 1.5px solid var(--male);
-      border-radius: 8px; padding: 8px; display: flex; align-items: center; gap: 8px;
-      position: relative; box-shadow: 0 2px 6px rgba(15,23,42,0.06);
+      width: 148px; background: var(--card); border: 1.5px solid var(--male); border-radius: 8px; padding: 8px;
+      display: flex; align-items: center; gap: 8px; position: relative; box-shadow: 0 2px 6px rgba(15,23,42,0.06);
     }
     .person-card.female { border-color: var(--female); }
     .person-card.you { box-shadow: 0 0 0 2.5px #f59e0b; background: #fffdf5; }
-    .avatar {
-      width: 38px; height: 38px; border-radius: 6px; background: #f1f5f9;
-      display: flex; align-items: center; justify-content: center; font-size: 0.75rem;
-      font-weight: 700; color: var(--muted); flex-shrink: 0; overflow: hidden;
-    }
-    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .avatar { width: 38px; height: 38px; border-radius: 6px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; color: var(--muted); flex-shrink: 0; }
     .p-info { min-width: 0; flex: 1; }
     .p-name { font-size: 0.76rem; font-weight: 700; line-height: 1.2; word-break: break-word; }
     .p-years { font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
-    .p-tag {
-      display: inline-block; margin-top: 3px; font-size: 0.62rem; font-weight: 700;
-      padding: 1px 5px; border-radius: 4px; background: #fef3c7; color: #92400e;
-    }
-    .edit-ico {
-      position: absolute; right: 5px; bottom: 4px; font-size: 0.66rem; color: var(--muted);
-      cursor: pointer; background: none; border: none;
-    }
-    .plus-btn {
-      margin-top: -1px; width: 24px; height: 18px; border-radius: 0 0 7px 7px;
-      border: 1px solid var(--line); border-top: none; background: #fff; color: var(--muted);
-      font-size: 0.78rem; font-weight: 700; cursor: pointer; display: flex;
-      align-items: center; justify-content: center;
-    }
+    .p-tag { display: inline-block; margin-top: 3px; font-size: 0.62rem; font-weight: 700; padding: 1px 5px; border-radius: 4px; background: #fef3c7; color: #92400e; }
+    .edit-ico { position: absolute; right: 5px; bottom: 4px; font-size: 0.66rem; color: var(--muted); cursor: pointer; background: none; border: none; }
+    .plus-btn { margin-top: -1px; width: 24px; height: 18px; border-radius: 0 0 7px 7px; border: 1px solid var(--line); border-top: none; background: #fff; color: var(--muted); font-size: 0.78rem; font-weight: 700; cursor: pointer; }
     .v-stem { width: 2px; height: 22px; background: var(--line); }
-    .h-bar {
-      height: 2px; background: var(--line); position: relative; margin-bottom: 22px;
-      align-self: stretch;
-    }
-    .children-row { display: flex; gap: 22px; align-items: flex-start; position: relative; }
-    .child-col { display: flex; flex-direction: column; align-items: center; position: relative; }
-    .child-col::before {
-      content: ""; width: 2px; height: 22px; background: var(--line); margin-top: -22px;
-    }
-    .floating-zoom {
-      position: fixed; right: 16px; bottom: 76px; z-index: 35;
-      background: #fff; border: 1px solid var(--border); border-radius: 10px;
-      display: flex; flex-direction: column; box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-      overflow: hidden;
-    }
-    .floating-zoom button {
-      width: 34px; height: 34px; border: none; background: #fff; cursor: pointer;
-      font-size: 0.9rem; font-weight: 700; border-bottom: 1px solid var(--border);
-    }
-    .floating-zoom button:last-child { border-bottom: none; font-size: 0.72rem; }
-    .drawer {
-      display: none; position: fixed; left: 16px; bottom: 76px; max-width: 440px;
-      background: #fff; border: 1px solid var(--border); border-radius: 12px;
-      padding: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); z-index: 35; font-size: 0.82rem;
-    }
-    .chat-bar {
-      position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
-      border-top: 1px solid var(--border); padding: 10px 14px; display: flex; gap: 8px; z-index: 40;
-    }
-    .chat-bar input {
-      flex: 1; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; font-size: 0.88rem;
-    }
+    .h-bar { height: 2px; background: var(--line); margin-bottom: 22px; align-self: stretch; }
+    .children-row { display: flex; gap: 22px; align-items: flex-start; }
+    .child-col { display: flex; flex-direction: column; align-items: center; }
+    .child-col::before { content: ""; width: 2px; height: 22px; background: var(--line); margin-top: -22px; }
+    .floating-zoom { position: fixed; right: 16px; bottom: 76px; z-index: 35; background: #fff; border: 1px solid var(--border); border-radius: 10px; display: flex; flex-direction: column; overflow: hidden; }
+    .floating-zoom button { width: 34px; height: 34px; border: none; background: #fff; cursor: pointer; font-size: 0.9rem; font-weight: 700; border-bottom: 1px solid var(--border); }
+    .drawer { display: none; position: fixed; left: 16px; bottom: 76px; max-width: 480px; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); z-index: 35; font-size: 0.82rem; }
+    .chat-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--border); padding: 10px 14px; display: flex; gap: 8px; z-index: 40; }
+    .chat-bar input { flex: 1; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; font-size: 0.88rem; }
   </style>
 </head>
 <body>
@@ -149,50 +78,44 @@
       <div class="brand-badge">Family View</div>
       <div>
         <h1>Markandeya Rajavamsam</h1>
-        <div class="meta" id="statusMeta">Sambharam Tree • 2026 Anchor • Connecting Firestore...</div>
+        <div class="meta" id="statusMeta">Sambharam Tree • 67 loaded • Initializing...</div>
       </div>
     </div>
     <div class="controls">
-      <input id="searchBox" class="search-input" type="text" placeholder="Find a person..." oninput="window.render()" />
-      <button id="maskBtn" class="btn" onclick="window.toggleMask()">Privacy: Masked</button>
-      <button id="authBtn" class="btn primary" onclick="window.handleAuth()">Sign In</button>
+      <input id="searchBox" class="search-input" type="text" placeholder="Find a person..." />
+      <button id="maskBtn" class="btn" type="button">Privacy: Masked</button>
+      <button id="authBtn" class="btn primary" type="button">Sign In</button>
     </div>
   </header>
-
   <div class="subbar">
     <div class="rishi-pills">
-      <span class="pill" onclick="window.showRishi('markandeya')">Markandeya &amp; Marudmati (Root)</span>
-      <span class="pill" onclick="window.showRishi('bhavana')">Bhavana Rishi (101 Gotras)</span>
-      <span class="pill" onclick="window.showRishi('choukrila')">Choukrila → Sambharam</span>
+      <span class="pill" data-rishi="markandeya">Markandeya &amp; Marudmati (Root)</span>
+      <span class="pill" data-rishi="bhavana">Bhavana Rishi (101 Gotras)</span>
+      <span class="pill" data-rishi="choukrila">Choukrila → Sambharam</span>
     </div>
     <span id="userLabel">Viewing as Guest</span>
   </div>
-
-  <div class="stage-wrap" id="stageWrap">
-    <div class="stage" id="stage"></div>
-  </div>
-
+  <div class="stage-wrap" id="stageWrap"><div class="stage" id="stage"></div></div>
   <div class="drawer" id="drawer"></div>
-
   <div class="floating-zoom">
-    <button onclick="window.zoomBy(0.12)" title="Zoom in">+</button>
-    <button onclick="window.zoomBy(-0.12)" title="Zoom out">−</button>
-    <button onclick="window.resetZoom()" title="Reset view">100%</button>
+    <button id="zoomIn" type="button">+</button>
+    <button id="zoomOut" type="button">−</button>
+    <button id="zoomReset" type="button">100%</button>
   </div>
-
-  <div class="chat-bar">
-    <input id="cmdInput" type="text" placeholder="Add: 'add Ramesh Sambharam, 1955, Pune' or 'unmask'..." onkeydown="if(event.key==='Enter') window.runCmd()" />
-    <button class="btn primary" onclick="window.runCmd()">Apply</button>
-  </div>
+  <form class="chat-bar" id="cmdForm">
+    <input id="cmdInput" type="text" placeholder="Add: 'add Ramesh Sambharam, 1955, Pune' or 'unmask'..." />
+    <button class="btn primary" type="submit">Apply</button>
+  </form>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
-    import {
-      getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
-    import {
-      getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
+    import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
+
+    const drawer = document.getElementById("drawer");
+    const showDrawer = (html) => { drawer.style.display = "block"; drawer.innerHTML = html + ' <button class="btn" style="margin-left:8px;" type="button" id="closeDrawer">Close</button>'; document.getElementById("closeDrawer").onclick = () => { drawer.style.display = "none"; }; };
+    window.addEventListener("error", (e) => showDrawer(`<strong>Runtime Error:</strong> ${e.message}`));
+    window.addEventListener("unhandledrejection", (e) => showDrawer(`<strong>Async Error:</strong> ${e.reason?.message || e.reason}`));
 
     const firebaseConfig = {
       apiKey: "AIzaSyBjx9dJKemDKQ8g3AtL9Sa0ixmI8ICA94I",
@@ -209,17 +132,12 @@
     const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
 
-    let isMasked = true;
-    let currentUser = null;
-    let zoom = 1;
-    let extraMembers = [];
-
+    let isMasked = true, currentUser = null, zoom = 1, extraMembers = [];
     const rishiInfo = {
-      markandeya: "<strong>Sage Markandeya &amp; Marudmati:</strong> Root Puranic lineage (Chiranjivi tradition; exact CE date unrecorded; Agni Purana notes son Vedashiras).",
+      markandeya: "<strong>Sage Markandeya &amp; Marudmati:</strong> Root Puranic lineage (Chiranjivi tradition; Agni Purana notes son Vedashiras).",
       bhavana: "<strong>Bhavana Rishi:</strong> Progenitor mapping to the 101 Gotra Rishis.",
       choukrila: "<strong>Choukrila Rishi:</strong> Active Gotra mapped to the Sambharam surname."
     };
-
     const baseTree = {
       parents: [
         { id: "gp1", name: "Ranga Sambharam", masked: "R. Sambharam", sex: "m", years: "1912–1955", city: "Solapur" },
@@ -231,104 +149,83 @@
       ],
       children: [
         {
-          couple: [
-            { id: "s1", name: "Vinita Gadi", masked: "V. Gadi", sex: "f", years: "1973–", city: "Pune" },
-            { id: "s1b", name: "Janardan Gadi", masked: "J. Gadi", sex: "m", years: "1967–", city: "Pune" }
-          ],
-          kids: [
-            { id: "k1", name: "Neeraj Gadi", masked: "N. Gadi", sex: "m", years: "1998–", city: "Pune" },
-            { id: "k2", name: "Prajakta Gadi", masked: "P. Gadi", sex: "f", years: "2001–", city: "Pune" }
-          ]
+          couple: [{ id: "s1", name: "Vinita Gadi", masked: "V. Gadi", sex: "f", years: "1973–", city: "Pune" }, { id: "s1b", name: "Janardan Gadi", masked: "J. Gadi", sex: "m", years: "1967–", city: "Pune" }],
+          kids: [{ id: "k1", name: "Neeraj Gadi", masked: "N. Gadi", sex: "m", years: "1998–", city: "Pune" }, { id: "k2", name: "Prajakta Gadi", masked: "P. Gadi", sex: "f", years: "2001–", city: "Pune" }]
         },
         {
-          couple: [
-            { id: "s2", name: "Supriya Basani", masked: "S. Basani", sex: "f", years: "1979–", city: "Solapur" },
-            { id: "s2b", name: "Shailesh Basani", masked: "S. Basani", sex: "m", years: "1972–", city: "Solapur" }
-          ],
-          kids: [
-            { id: "k3", name: "Karthik Basani", masked: "K. Basani", sex: "m", years: "2007–", city: "Solapur" },
-            { id: "k4", name: "Kavya Basani", masked: "K. Basani", sex: "f", years: "2017–", city: "Solapur" }
-          ]
+          couple: [{ id: "s2", name: "Supriya Basani", masked: "S. Basani", sex: "f", years: "1979–", city: "Solapur" }, { id: "s2b", name: "Shailesh Basani", masked: "S. Basani", sex: "m", years: "1972–", city: "Solapur" }],
+          kids: [{ id: "k3", name: "Karthik Basani", masked: "K. Basani", sex: "m", years: "2007–", city: "Solapur" }, { id: "k4", name: "Kavya Basani", masked: "K. Basani", sex: "f", years: "2017–", city: "Solapur" }]
         },
         {
-          couple: [
-            { id: "me", name: "Rhushil Sambharam", masked: "R. Sambharam", sex: "m", years: "1982–", city: "Pune", isYou: true },
-            { id: "sp", name: "Priyanka Sambharam", masked: "P. Sambharam", sex: "f", years: "1986–", city: "Pune" }
-          ],
-          kids: [
-            { id: "k5", name: "Kruthika Sambharam", masked: "K. Sambharam", sex: "f", years: "2019–", city: "Pune" }
-          ]
+          couple: [{ id: "me", name: "Rhushil Sambharam", masked: "R. Sambharam", sex: "m", years: "1982–", city: "Pune", isYou: true }, { id: "sp", name: "Priyanka Sambharam", masked: "P. Sambharam", sex: "f", years: "1986–", city: "Pune" }],
+          kids: [{ id: "k5", name: "Kruthika Sambharam", masked: "K. Sambharam", sex: "f", years: "2019–", city: "Pune" }]
         }
       ]
     };
 
-    function personCard(p, showPlus = true) {
+    const personCard = (p, showPlus = true) => {
       const q = document.getElementById("searchBox").value.trim().toLowerCase();
       const hit = q && (p.name.toLowerCase().includes(q) || (p.city || "").toLowerCase().includes(q));
       const label = isMasked ? p.masked : p.name;
       const initials = p.name.split(" ").map(w => w[0]).join("").slice(0, 2);
-      return `
-        <div class="couple-cluster">
-          <div class="person-card ${p.sex === 'f' ? 'female' : ''} ${p.isYou ? 'you' : ''}" style="${hit ? 'outline:3px solid #0f766e;' : ''}">
-            <div class="avatar">${initials}</div>
-            <div class="p-info">
-              <div class="p-name">${label}</div>
-              <div class="p-years">${p.years || ""} • ${p.city || ""}</div>
-              ${p.isYou ? '<span class="p-tag">You • 2026</span>' : ''}
-            </div>
-            <button class="edit-ico" title="Details" onclick="window.inspectPerson('${p.id}')">✎</button>
-          </div>
-          ${showPlus ? `<button class="plus-btn" title="Add relative under ${label}" onclick="window.prepAdd('${label}')">+</button>` : ''}
-        </div>
-      `;
-    }
+      return `<div class="couple-cluster"><div class="person-card ${p.sex === 'f' ? 'female' : ''} ${p.isYou ? 'you' : ''}" style="${hit ? 'outline:3px solid #0f766e;' : ''}"><div class="avatar">${initials}</div><div class="p-info"><div class="p-name">${label}</div><div class="p-years">${p.years || ""} • ${p.city || ""}</div>${p.isYou ? '<span class="p-tag">You • 2026</span>' : ''}</div><button class="edit-ico" type="button" data-inspect="${p.id}">✎</button></div>${showPlus ? `<button class="plus-btn" type="button" data-add="${label}">+</button>` : ''}</div>`;
+    };
+    const coupleBlock = (pair, showPlus = true) => `<div class="couple-cluster"><div class="couple-cards"><div class="ring-badge">⚭</div>${personCard(pair[0], false)}${personCard(pair[1], false)}</div>${showPlus ? `<button class="plus-btn" type="button" data-add="${pair[0].masked} & ${pair[1].masked}">+</button>` : ''}</div>`;
 
-    function coupleBlock(pair, showPlus = true) {
-      return `
-        <div class="couple-cluster">
-          <div class="couple-cards">
-            <div class="ring-badge">⚭</div>
-            ${personCard(pair[0], false)}
-            ${personCard(pair[1], false)}
-          </div>
-          ${showPlus ? `<button class="plus-btn" title="Add child" onclick="window.prepAdd('${pair[0].masked} & ${pair[1].masked}')">+</button>` : ''}
-        </div>
-      `;
-    }
-
-    window.render = () => {
-      const kidsHtml = baseTree.children.map(branch => `
-        <div class="child-col">
-          ${coupleBlock(branch.couple, true)}
-          <div class="v-stem"></div>
-          <div class="children-row">
-            ${branch.kids.map(k => personCard(k, true)).join("")}
-          </div>
-        </div>
-      `).join("");
-
-      const extraHtml = extraMembers.length ? `
-        <div style="margin-top:28px;text-align:center;">
-          <div style="font-size:0.76rem;color:var(--muted);margin-bottom:8px;">Firestore Additions (${extraMembers.length})</div>
-          <div class="children-row">
-            ${extraMembers.map(m => personCard({
-              id: m.name, name: m.name, masked: m.masked || "M.", sex: "m",
-              years: m.years || "2026", city: m.city || "India"
-            }, false)).join("")}
-          </div>
-        </div>
-      ` : "";
-
-      document.getElementById("stage").innerHTML = `
-        <div class="gen-row">${coupleBlock(baseTree.parents, true)}</div>
-        <div class="v-stem"></div>
-        <div class="gen-row">${coupleBlock(baseTree.couple, true)}</div>
-        <div class="v-stem"></div>
-        <div class="h-bar"></div>
-        <div class="children-row">${kidsHtml}</div>
-        ${extraHtml}
-      `;
+    function render() {
+      const kidsHtml = baseTree.children.map(b => `<div class="child-col">${coupleBlock(b.couple, true)}<div class="v-stem"></div><div class="children-row">${b.kids.map(k => personCard(k, true)).join("")}</div></div>`).join("");
+      const extraHtml = extraMembers.length ? `<div style="margin-top:24px;text-align:center;"><div style="font-size:0.76rem;color:var(--muted);margin-bottom:8px;">Firestore Additions (${extraMembers.length})</div><div class="children-row">${extraMembers.map(m => personCard({ id: m.name, name: m.name, masked: m.masked || "M.", sex: "m", years: m.years || "2026", city: m.city || "India" }, false)).join("")}</div></div>` : "";
+      document.getElementById("stage").innerHTML = `<div class="gen-row">${coupleBlock(baseTree.parents, true)}</div><div class="v-stem"></div><div class="gen-row">${coupleBlock(baseTree.couple, true)}</div><div class="v-stem"></div><div class="h-bar"></div><div class="children-row">${kidsHtml}</div>${extraHtml}`;
       document.getElementById("maskBtn").textContent = isMasked ? "Privacy: Masked" : "Privacy: Unmasked";
+    }
+
+    document.getElementById("maskBtn").onclick = () => { isMasked = !isMasked; render(); showDrawer(isMasked ? "Privacy set to Masked." : "Privacy set to Unmasked."); };
+    document.getElementById("searchBox").oninput = render;
+    document.getElementById("zoomIn").onclick = () => { zoom = Math.min(1.6, +(zoom + 0.12).toFixed(2)); document.getElementById("stage").style.transform = `scale(${zoom})`; };
+    document.getElementById("zoomOut").onclick = () => { zoom = Math.max(0.55, +(zoom - 0.12).toFixed(2)); document.getElementById("stage").style.transform = `scale(${zoom})`; };
+    document.getElementById("zoomReset").onclick = () => { zoom = 1; document.getElementById("stage").style.transform = "scale(1)"; };
+    document.querySelectorAll(".pill").forEach(el => { el.onclick = () => showDrawer(rishiInfo[el.dataset.rishi]); });
+    document.getElementById("stage").onclick = (e) => {
+      const addBtn = e.target.closest("[data-add]");
+      if (addBtn) { const inp = document.getElementById("cmdInput"); inp.value = `add Child of ${addBtn.dataset.add}, 2025, Pune`; inp.focus(); return; }
+      const insp = e.target.closest("[data-inspect]");
+      if (insp) {
+        const all = [...baseTree.parents, ...baseTree.couple, ...baseTree.children.flatMap(b => [...b.couple, ...b.kids])];
+        const p = all.find(x => x.id === insp.dataset.inspect);
+        if (p) showDrawer(`<strong>${isMasked ? p.masked : p.name}</strong> • ${p.years} • ${p.city}`);
+      }
+    };
+
+    document.getElementById("authBtn").onclick = async () => {
+      if (currentUser) { await signOut(auth); showDrawer("Signed out."); return; }
+      try { await signInWithPopup(auth, provider); }
+      catch (err) {
+        if (err.code === "auth/popup-blocked" || err.code === "auth/cancelled-popup-request") {
+          await signInWithRedirect(auth, provider);
+        } else {
+          showDrawer(`<strong>Sign-in error:</strong> ${err.code || err.message}`);
+        }
+      }
+    };
+
+    document.getElementById("cmdForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("cmdInput");
+      const text = inp.value.trim();
+      if (!text) return;
+      const lower = text.toLowerCase();
+      if (lower === "unmask") { isMasked = false; render(); showDrawer("Unmasked names enabled."); inp.value = ""; return; }
+      if (lower === "mask") { isMasked = true; render(); showDrawer("Masked privacy enabled."); inp.value = ""; return; }
+      if (lower.startsWith("add ")) {
+        if (!currentUser) { showDrawer("Sign in with Google first to save to Firestore."); return; }
+        const [name, years, city] = text.slice(4).split(",").map(s => s.trim());
+        const masked = (name || "Member").split(" ").map(w => w[0] + ".").join(" ");
+        await addDoc(collection(db, "members"), { name: name || "New Member", masked, years: years || "2026", city: city || "Pune", addedBy: currentUser.uid, createdAt: serverTimestamp() });
+        showDrawer(`Saved <strong>${name}</strong> to Firestore.`);
+        inp.value = "";
+        return;
+      }
+      showDrawer("Try <code>add Ramesh Sambharam, 1955, Pune</code>, <code>unmask</code>, or <code>mask</code>.");
     };
 
     onAuthStateChanged(auth, (user) => {
@@ -337,76 +234,16 @@
       document.getElementById("userLabel").textContent = user ? `Signed in: ${user.displayName || user.email}` : "Viewing as Guest";
     });
 
-    const q = query(collection(db, "members"), orderBy("createdAt", "asc"));
-    onSnapshot(q, (snap) => {
+    onSnapshot(query(collection(db, "members"), orderBy("createdAt", "asc")), (snap) => {
       extraMembers = snap.docs.map(d => d.data());
       document.getElementById("statusMeta").textContent = `Sambharam Tree • ${67 + extraMembers.length} loaded • Live Firestore`;
-      window.render();
-    }, () => {
-      document.getElementById("statusMeta").textContent = "Sambharam Tree • Offline preview";
-      window.render();
+      render();
+    }, (err) => {
+      document.getElementById("statusMeta").textContent = `Sambharam Tree • Firestore error: ${err.code}`;
+      render();
     });
 
-    window.zoomBy = (d) => {
-      zoom = Math.min(1.6, Math.max(0.55, +(zoom + d).toFixed(2)));
-      document.getElementById("stage").style.transform = `scale(${zoom})`;
-    };
-    window.resetZoom = () => {
-      zoom = 1;
-      document.getElementById("stage").style.transform = "scale(1)";
-    };
-    window.toggleMask = () => { isMasked = !isMasked; window.render(); };
-    window.showRishi = (key) => {
-      const dr = document.getElementById("drawer");
-      dr.style.display = "block";
-      dr.innerHTML = `${rishiInfo[key]} <button class="btn" style="margin-left:8px;" onclick="this.parentElement.style.display='none'">Close</button>`;
-    };
-    window.inspectPerson = (id) => {
-      const all = [...baseTree.parents, ...baseTree.couple, ...baseTree.children.flatMap(b => [...b.couple, ...b.kids])];
-      const p = all.find(x => x.id === id);
-      if (!p) return;
-      const dr = document.getElementById("drawer");
-      dr.style.display = "block";
-      dr.innerHTML = `<strong>${isMasked ? p.masked : p.name}</strong> • ${p.years} • ${p.city} <button class="btn" style="margin-left:8px;" onclick="this.parentElement.style.display='none'">Close</button>`;
-    };
-    window.prepAdd = (label) => {
-      const inp = document.getElementById("cmdInput");
-      inp.value = `add Child of ${label}, 2025, Pune`;
-      inp.focus();
-    };
-    window.handleAuth = async () => {
-      if (currentUser) await signOut(auth);
-      else {
-        try { await signInWithPopup(auth, provider); }
-        catch (e) { alert("Sign-in error: " + e.message); }
-      }
-    };
-    window.runCmd = async () => {
-      const inp = document.getElementById("cmdInput");
-      const text = inp.value.trim();
-      if (!text) return;
-      const lower = text.toLowerCase();
-      const dr = document.getElementById("drawer");
-      dr.style.display = "block";
-
-      if (lower.includes("unmask")) { isMasked = false; window.render(); dr.innerHTML = "Unmasked names enabled."; }
-      else if (lower.includes("mask")) { isMasked = true; window.render(); dr.innerHTML = "Masked privacy enabled."; }
-      else if (lower.startsWith("add ")) {
-        if (!currentUser) { dr.innerHTML = "Sign in with Google first to save to Firestore."; return; }
-        const [name, years, city] = text.slice(4).split(",").map(s => s.trim());
-        const masked = (name || "Member").split(" ").map(w => w[0] + ".").join(" ");
-        await addDoc(collection(db, "members"), {
-          name: name || "New Member", masked, years: years || "2026", city: city || "Pune",
-          addedBy: currentUser.uid, createdAt: serverTimestamp()
-        });
-        dr.innerHTML = `Saved <strong>${name}</strong> to Firestore.`;
-      } else {
-        dr.innerHTML = "Try <code>add Ramesh Sambharam, 1955, Pune</code>, <code>unmask</code>, or <code>mask</code>.";
-      }
-      inp.value = "";
-    };
-
-    window.render();
+    render();
   </script>
 </body>
 </html>
