@@ -30,7 +30,7 @@
     .meta { font-size: 0.75rem; color: var(--muted); }
     .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .search-input { padding: 6px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.82rem; width: 170px; background: #f8fafc; }
-    .btn { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-size: 0.8rem; font-weight: 600; cursor: pointer; color: var(--text); }
+    .btn { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-size: 0.8rem; font-weight: 600; cursor: pointer; color: var(--text); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
     .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
     .subbar {
       background: #fffbeb; border-bottom: 1px solid #fde68a; padding: 6px 16px;
@@ -48,17 +48,18 @@
       width: 22px; height: 22px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; z-index: 4;
     }
     .person-card {
-      width: 148px; background: var(--card); border: 1.5px solid var(--male); border-radius: 8px; padding: 8px;
+      width: 152px; background: var(--card); border: 1.5px solid var(--male); border-radius: 8px; padding: 8px;
       display: flex; align-items: center; gap: 8px; position: relative; box-shadow: 0 2px 6px rgba(15,23,42,0.06);
     }
     .person-card.female { border-color: var(--female); }
     .person-card.you { box-shadow: 0 0 0 2.5px #f59e0b; background: #fffdf5; }
-    .avatar { width: 38px; height: 38px; border-radius: 6px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; color: var(--muted); flex-shrink: 0; }
+    .avatar { width: 38px; height: 38px; border-radius: 6px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; color: var(--muted); flex-shrink: 0; overflow: hidden; }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
     .p-info { min-width: 0; flex: 1; }
     .p-name { font-size: 0.76rem; font-weight: 700; line-height: 1.2; word-break: break-word; }
     .p-years { font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
     .p-tag { display: inline-block; margin-top: 3px; font-size: 0.62rem; font-weight: 700; padding: 1px 5px; border-radius: 4px; background: #fef3c7; color: #92400e; }
-    .edit-ico { position: absolute; right: 5px; bottom: 4px; font-size: 0.66rem; color: var(--muted); cursor: pointer; background: none; border: none; }
+    .edit-ico { position: absolute; right: 5px; bottom: 4px; font-size: 0.74rem; color: var(--primary); cursor: pointer; background: #fff7ed; border: 1px solid #fed7aa; border-radius: 4px; padding: 0 4px; }
     .plus-btn { margin-top: -1px; width: 24px; height: 18px; border-radius: 0 0 7px 7px; border: 1px solid var(--line); border-top: none; background: #fff; color: var(--muted); font-size: 0.78rem; font-weight: 700; cursor: pointer; }
     .v-stem { width: 2px; height: 22px; background: var(--line); }
     .h-bar { height: 2px; background: var(--line); margin-bottom: 22px; align-self: stretch; }
@@ -70,6 +71,27 @@
     .drawer { display: none; position: fixed; left: 16px; bottom: 76px; max-width: 480px; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); z-index: 35; font-size: 0.82rem; }
     .chat-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--border); padding: 10px 14px; display: flex; gap: 8px; z-index: 40; }
     .chat-bar input { flex: 1; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; font-size: 0.88rem; }
+
+    /* Edit Profile Modal */
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 60; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: 100%; max-width: 720px; max-height: 90vh; overflow: auto; background: #fff; border-radius: 14px; box-shadow: 0 20px 50px rgba(0,0,0,0.25); }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--border); background: #fffaf5; }
+    .modal-body { display: grid; grid-template-columns: 175px 1fr; min-height: 360px; }
+    @media (max-width: 640px) { .modal-body { grid-template-columns: 1fr; } }
+    .modal-nav { border-right: 1px solid var(--border); padding: 10px; display: flex; flex-direction: column; gap: 4px; background: #f8fafc; }
+    .nav-item { text-align: left; padding: 8px 10px; border-radius: 8px; border: none; background: transparent; font-size: 0.82rem; cursor: pointer; color: var(--text); font-weight: 500; }
+    .nav-item.active { background: #fef3c7; color: var(--primary); font-weight: 700; }
+    .modal-form { padding: 16px 18px; }
+    .ai-prompt-box { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; font-size: 0.8rem; color: #78350f; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    @media (max-width: 520px) { .grid-2 { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 0.74rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    .field { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.84rem; }
+    .photo-row { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+    .photo-preview { width: 68px; height: 68px; border-radius: 10px; border: 1px solid var(--border); background: #f1f5f9; display: flex; align-items: center; justify-content: center; overflow: hidden; font-weight: 700; color: var(--muted); }
+    .photo-preview img { width: 100%; height: 100%; object-fit: cover; }
+    .modal-foot { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; border-top: 1px solid var(--border); background: #f8fafc; flex-wrap: wrap; gap: 8px; }
   </style>
 </head>
 <body>
@@ -107,13 +129,112 @@
     <button class="btn primary" type="submit">Apply</button>
   </form>
 
+  <!-- Edit Profile Modal -->
+  <div class="modal-backdrop" id="editModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div>
+          <strong id="modalTitle">Edit Profile</strong>
+          <div class="meta" id="modalSub">Essentials, Family, Social Photo Links &amp; AI Prompts</div>
+        </div>
+        <button class="btn" type="button" id="closeModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-nav">
+          <button class="nav-item active" data-sec="essentials" type="button">Essentials</button>
+          <button class="nav-item" data-sec="family" type="button">Family &amp; Gotra</button>
+          <button class="nav-item" data-sec="social" type="button">Photo &amp; Social Links</button>
+          <button class="nav-item" data-sec="notes" type="button">Work &amp; Bio</button>
+        </div>
+        <form class="modal-form" id="editForm">
+          <div class="ai-prompt-box" id="aiQuestionBox"></div>
+
+          <div data-panel="essentials">
+            <div class="photo-row">
+              <div class="photo-preview" id="modalAvatar">RS</div>
+              <div style="flex:1;">
+                <label for="fPhotoFile">Upload Photo (Device / Camera)</label>
+                <input class="field" id="fPhotoFile" type="file" accept="image/*" />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div><label>First &amp; Middle Name</label><input class="field" id="fFirst" type="text" /></div>
+              <div><label>Last Name / Surname</label><input class="field" id="fLast" type="text" /></div>
+            </div>
+            <div class="grid-2">
+              <div><label>Gender</label>
+                <select class="field" id="fSex">
+                  <option value="m">Male</option>
+                  <option value="f">Female</option>
+                </select>
+              </div>
+              <div><label>Years / Tithi Note</label><input class="field" id="fYears" type="text" placeholder="e.g. 1982– or Kartik Shukla" /></div>
+            </div>
+            <div class="grid-2">
+              <div><label>Birthplace</label><input class="field" id="fCity" type="text" /></div>
+              <div><label>Direct Photo URL (optional)</label><input class="field" id="fPhotoUrl" type="url" placeholder="https://..." /></div>
+            </div>
+          </div>
+
+          <div data-panel="family" style="display:none;">
+            <div class="grid-2">
+              <div><label>Gotra</label><input class="field" id="fGotra" type="text" value="Choukrila" /></div>
+              <div><label>Father's Name</label><input class="field" id="fFather" type="text" /></div>
+            </div>
+            <div class="grid-2">
+              <div><label>Mother's Name</label><input class="field" id="fMother" type="text" /></div>
+              <div><label>Spouse Name</label><input class="field" id="fSpouse" type="text" /></div>
+            </div>
+          </div>
+
+          <div data-panel="social" style="display:none;">
+            <p class="meta" style="margin-bottom:10px;">
+              Paste profile links to open them quickly and capture/upload a verified portrait (direct social scraping is blocked by browsers).
+            </p>
+            <div class="grid-2">
+              <div>
+                <label>LinkedIn Profile URL</label>
+                <input class="field" id="fLinkedin" type="url" placeholder="https://www.linkedin.com/in/..." />
+                <div style="margin-top:6px;"><a class="btn" id="openLinkedin" target="_blank" rel="noopener">Open LinkedIn ↗</a></div>
+              </div>
+              <div>
+                <label>Facebook Profile URL</label>
+                <input class="field" id="fFacebook" type="url" placeholder="https://www.facebook.com/..." />
+                <div style="margin-top:6px;"><a class="btn" id="openFacebook" target="_blank" rel="noopener">Open Facebook ↗</a></div>
+              </div>
+            </div>
+          </div>
+
+          <div data-panel="notes" style="display:none;">
+            <div class="grid-2">
+              <div><label>Occupation / Work</label><input class="field" id="fWork" type="text" /></div>
+              <div><label>Education</label><input class="field" id="fEdu" type="text" /></div>
+            </div>
+            <div><label>Notes / Lineage Story</label><textarea class="field" id="fNotes" rows="3"></textarea></div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-foot">
+        <span class="meta" id="modalSaveHint">Saves locally now; syncs to Firestore when signed in.</span>
+        <div style="display:flex;gap:8px;">
+          <button class="btn" type="button" id="cancelModal">Cancel</button>
+          <button class="btn primary" type="button" id="saveModal">Save Profile</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
-    import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, doc, setDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
 
     const drawer = document.getElementById("drawer");
-    const showDrawer = (html) => { drawer.style.display = "block"; drawer.innerHTML = html + ' <button class="btn" style="margin-left:8px;" type="button" id="closeDrawer">Close</button>'; document.getElementById("closeDrawer").onclick = () => { drawer.style.display = "none"; }; };
+    const showDrawer = (html) => {
+      drawer.style.display = "block";
+      drawer.innerHTML = html + ' <button class="btn" style="margin-left:8px;" type="button" id="closeDrawer">Close</button>';
+      document.getElementById("closeDrawer").onclick = () => { drawer.style.display = "none"; };
+    };
     window.addEventListener("error", (e) => showDrawer(`<strong>Runtime Error:</strong> ${e.message}`));
     window.addEventListener("unhandledrejection", (e) => showDrawer(`<strong>Async Error:</strong> ${e.reason?.message || e.reason}`));
 
@@ -132,12 +253,15 @@
     const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
 
-    let isMasked = true, currentUser = null, zoom = 1, extraMembers = [];
+    let isMasked = true, currentUser = null, zoom = 1, extraMembers = [], activeEditId = null, uploadedPhotoData = "";
+    const profileOverrides = JSON.parse(localStorage.getItem("mr_profile_overrides") || "{}");
+
     const rishiInfo = {
       markandeya: "<strong>Sage Markandeya &amp; Marudmati:</strong> Root Puranic lineage (Chiranjivi tradition; Agni Purana notes son Vedashiras).",
       bhavana: "<strong>Bhavana Rishi:</strong> Progenitor mapping to the 101 Gotra Rishis.",
       choukrila: "<strong>Choukrila Rishi:</strong> Active Gotra mapped to the Sambharam surname."
     };
+
     const baseTree = {
       parents: [
         { id: "gp1", name: "Ranga Sambharam", masked: "R. Sambharam", sex: "m", years: "1912–1955", city: "Solapur" },
@@ -163,21 +287,152 @@
       ]
     };
 
+    const getAllPeople = () => {
+      const base = [...baseTree.parents, ...baseTree.couple, ...baseTree.children.flatMap(b => [...b.couple, ...b.kids])];
+      const extras = extraMembers.map((m, idx) => ({
+        id: m.id || `extra_${idx}`, name: m.name || "Member", masked: m.masked || "M.",
+        sex: m.sex || "m", years: m.years || "2026", city: m.city || "Pune"
+      }));
+      return [...base, ...extras].map(p => ({ ...p, ...(profileOverrides[p.id] || {}) }));
+    };
+
     const personCard = (p, showPlus = true) => {
       const q = document.getElementById("searchBox").value.trim().toLowerCase();
       const hit = q && (p.name.toLowerCase().includes(q) || (p.city || "").toLowerCase().includes(q));
       const label = isMasked ? p.masked : p.name;
-      const initials = p.name.split(" ").map(w => w[0]).join("").slice(0, 2);
-      return `<div class="couple-cluster"><div class="person-card ${p.sex === 'f' ? 'female' : ''} ${p.isYou ? 'you' : ''}" style="${hit ? 'outline:3px solid #0f766e;' : ''}"><div class="avatar">${initials}</div><div class="p-info"><div class="p-name">${label}</div><div class="p-years">${p.years || ""} • ${p.city || ""}</div>${p.isYou ? '<span class="p-tag">You • 2026</span>' : ''}</div><button class="edit-ico" type="button" data-inspect="${p.id}">✎</button></div>${showPlus ? `<button class="plus-btn" type="button" data-add="${label}">+</button>` : ''}</div>`;
+      const initials = p.name.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
+      const imgSrc = p.photoData || p.photoUrl || "";
+      const avatarHtml = imgSrc ? `<img src="${imgSrc}" alt="${label}" />` : initials;
+      return `<div class="couple-cluster"><div class="person-card ${p.sex === 'f' ? 'female' : ''} ${p.isYou ? 'you' : ''}" style="${hit ? 'outline:3px solid #0f766e;' : ''}"><div class="avatar">${avatarHtml}</div><div class="p-info"><div class="p-name">${label}</div><div class="p-years">${p.years || ""} • ${p.city || ""}</div>${p.isYou ? '<span class="p-tag">You • 2026</span>' : ''}</div><button class="edit-ico" type="button" title="Edit profile" data-inspect="${p.id}">✎</button></div>${showPlus ? `<button class="plus-btn" type="button" data-add="${label}">+</button>` : ''}</div>`;
     };
     const coupleBlock = (pair, showPlus = true) => `<div class="couple-cluster"><div class="couple-cards"><div class="ring-badge">⚭</div>${personCard(pair[0], false)}${personCard(pair[1], false)}</div>${showPlus ? `<button class="plus-btn" type="button" data-add="${pair[0].masked} & ${pair[1].masked}">+</button>` : ''}</div>`;
 
     function render() {
-      const kidsHtml = baseTree.children.map(b => `<div class="child-col">${coupleBlock(b.couple, true)}<div class="v-stem"></div><div class="children-row">${b.kids.map(k => personCard(k, true)).join("")}</div></div>`).join("");
-      const extraHtml = extraMembers.length ? `<div style="margin-top:24px;text-align:center;"><div style="font-size:0.76rem;color:var(--muted);margin-bottom:8px;">Firestore Additions (${extraMembers.length})</div><div class="children-row">${extraMembers.map(m => personCard({ id: m.name, name: m.name, masked: m.masked || "M.", sex: "m", years: m.years || "2026", city: m.city || "India" }, false)).join("")}</div></div>` : "";
-      document.getElementById("stage").innerHTML = `<div class="gen-row">${coupleBlock(baseTree.parents, true)}</div><div class="v-stem"></div><div class="gen-row">${coupleBlock(baseTree.couple, true)}</div><div class="v-stem"></div><div class="h-bar"></div><div class="children-row">${kidsHtml}</div>${extraHtml}`;
+      const byId = Object.fromEntries(getAllPeople().map(p => [p.id, p]));
+      const kidsHtml = baseTree.children.map(b => `<div class="child-col">${coupleBlock([byId[b.couple[0].id], byId[b.couple[1].id]], true)}<div class="v-stem"></div><div class="children-row">${b.kids.map(k => personCard(byId[k.id], true)).join("")}</div></div>`).join("");
+      const extraHtml = extraMembers.length ? `<div style="margin-top:24px;text-align:center;"><div style="font-size:0.76rem;color:var(--muted);margin-bottom:8px;">Firestore Additions (${extraMembers.length})</div><div class="children-row">${extraMembers.map((m, idx) => personCard(byId[m.id || `extra_${idx}`], false)).join("")}</div></div>` : "";
+      document.getElementById("stage").innerHTML = `<div class="gen-row">${coupleBlock([byId.gp1, byId.gp2], true)}</div><div class="v-stem"></div><div class="gen-row">${coupleBlock([byId.p1, byId.p2], true)}</div><div class="v-stem"></div><div class="h-bar"></div><div class="children-row">${kidsHtml}</div>${extraHtml}`;
       document.getElementById("maskBtn").textContent = isMasked ? "Privacy: Masked" : "Privacy: Unmasked";
     }
+
+    function openEditModal(id) {
+      const p = getAllPeople().find(x => x.id === id);
+      if (!p) return;
+      activeEditId = id;
+      uploadedPhotoData = p.photoData || "";
+      const parts = p.name.trim().split(/\s+/);
+      const last = parts.length > 1 ? parts.pop() : "";
+      const first = parts.join(" ");
+
+      document.getElementById("modalTitle").textContent = `Edit Profile — ${isMasked ? p.masked : p.name}`;
+      document.getElementById("fFirst").value = p.firstName ?? first;
+      document.getElementById("fLast").value = p.lastName ?? last;
+      document.getElementById("fSex").value = p.sex || "m";
+      document.getElementById("fYears").value = p.years || "";
+      document.getElementById("fCity").value = p.city || "";
+      document.getElementById("fPhotoUrl").value = p.photoUrl || "";
+      document.getElementById("fGotra").value = p.gotra || "Choukrila";
+      document.getElementById("fFather").value = p.father || "";
+      document.getElementById("fMother").value = p.mother || "";
+      document.getElementById("fSpouse").value = p.spouse || "";
+      document.getElementById("fLinkedin").value = p.linkedin || "";
+      document.getElementById("fFacebook").value = p.facebook || "";
+      document.getElementById("fWork").value = p.work || "";
+      document.getElementById("fEdu").value = p.education || "";
+      document.getElementById("fNotes").value = p.notes || "";
+      document.getElementById("fPhotoFile").value = "";
+      syncSocialLinks();
+      syncAvatarPreview(p);
+
+      const missing = [];
+      if (!p.father) missing.push("father's name");
+      if (!p.mother) missing.push("mother's name");
+      if (!p.work) missing.push("occupation");
+      if (!(p.photoData || p.photoUrl)) missing.push("a portrait photo");
+      document.getElementById("aiQuestionBox").innerHTML =
+        `<strong>AI Lineage Assistant:</strong> To strengthen ${isMasked ? p.masked : p.name}'s record, consider adding ${missing.length ? missing.join(", ") : "birth tithi/notes"}. You can also paste a <strong>LinkedIn</strong> or <strong>Facebook</strong> URL in <em>Photo &amp; Social Links</em> to open their profile and attach a photo.`;
+
+      document.querySelectorAll(".nav-item").forEach((b, i) => b.classList.toggle("active", i === 0));
+      document.querySelectorAll("[data-panel]").forEach((el, i) => { el.style.display = i === 0 ? "block" : "none"; });
+      document.getElementById("editModal").classList.add("open");
+    }
+
+    function syncSocialLinks() {
+      const li = document.getElementById("fLinkedin").value.trim();
+      const fb = document.getElementById("fFacebook").value.trim();
+      const liBtn = document.getElementById("openLinkedin");
+      const fbBtn = document.getElementById("openFacebook");
+      liBtn.href = li || "https://www.linkedin.com";
+      fbBtn.href = fb || "https://www.facebook.com";
+    }
+
+    function syncAvatarPreview(p) {
+      const box = document.getElementById("modalAvatar");
+      const src = uploadedPhotoData || document.getElementById("fPhotoUrl").value.trim();
+      if (src) box.innerHTML = `<img src="${src}" alt="Preview" />`;
+      else box.textContent = (p?.name || "MR").split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
+    }
+
+    document.querySelectorAll(".nav-item").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const sec = btn.dataset.sec;
+        document.querySelectorAll("[data-panel]").forEach(el => { el.style.display = el.dataset.panel === sec ? "block" : "none"; });
+      };
+    });
+    document.getElementById("fLinkedin").oninput = syncSocialLinks;
+    document.getElementById("fFacebook").oninput = syncSocialLinks;
+    document.getElementById("fPhotoUrl").oninput = () => syncAvatarPreview();
+    document.getElementById("fPhotoFile").onchange = (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { uploadedPhotoData = String(reader.result || ""); syncAvatarPreview(); };
+      reader.readAsDataURL(file);
+    };
+    document.getElementById("closeModal").onclick = () => document.getElementById("editModal").classList.remove("open");
+    document.getElementById("cancelModal").onclick = () => document.getElementById("editModal").classList.remove("open");
+
+    document.getElementById("saveModal").onclick = async () => {
+      if (!activeEditId) return;
+      const firstName = document.getElementById("fFirst").value.trim();
+      const lastName = document.getElementById("fLast").value.trim();
+      const fullName = `${firstName} ${lastName}`.trim() || "Member";
+      const masked = fullName.split(/\s+/).map(w => w[0] ? w[0].toUpperCase() + "." : "").join(" ");
+      const patch = {
+        firstName, lastName, name: fullName, masked,
+        sex: document.getElementById("fSex").value,
+        years: document.getElementById("fYears").value.trim(),
+        city: document.getElementById("fCity").value.trim(),
+        photoUrl: document.getElementById("fPhotoUrl").value.trim(),
+        photoData: uploadedPhotoData,
+        gotra: document.getElementById("fGotra").value.trim(),
+        father: document.getElementById("fFather").value.trim(),
+        mother: document.getElementById("fMother").value.trim(),
+        spouse: document.getElementById("fSpouse").value.trim(),
+        linkedin: document.getElementById("fLinkedin").value.trim(),
+        facebook: document.getElementById("fFacebook").value.trim(),
+        work: document.getElementById("fWork").value.trim(),
+        education: document.getElementById("fEdu").value.trim(),
+        notes: document.getElementById("fNotes").value.trim()
+      };
+      profileOverrides[activeEditId] = patch;
+      localStorage.setItem("mr_profile_overrides", JSON.stringify(profileOverrides));
+      render();
+      document.getElementById("editModal").classList.remove("open");
+
+      if (currentUser) {
+        try {
+          await setDoc(doc(db, "memberProfiles", activeEditId), { ...patch, updatedBy: currentUser.uid, updatedAt: serverTimestamp() }, { merge: true });
+          showDrawer(`Saved <strong>${fullName}</strong> locally and to Firestore.`);
+        } catch (err) {
+          showDrawer(`Saved locally; Firestore sync note: ${err.message}`);
+        }
+      } else {
+        showDrawer(`Saved <strong>${fullName}</strong> locally. Sign in to sync with Firestore.`);
+      }
+    };
 
     document.getElementById("maskBtn").onclick = () => { isMasked = !isMasked; render(); showDrawer(isMasked ? "Privacy set to Masked." : "Privacy set to Unmasked."); };
     document.getElementById("searchBox").oninput = render;
@@ -189,22 +444,15 @@
       const addBtn = e.target.closest("[data-add]");
       if (addBtn) { const inp = document.getElementById("cmdInput"); inp.value = `add Child of ${addBtn.dataset.add}, 2025, Pune`; inp.focus(); return; }
       const insp = e.target.closest("[data-inspect]");
-      if (insp) {
-        const all = [...baseTree.parents, ...baseTree.couple, ...baseTree.children.flatMap(b => [...b.couple, ...b.kids])];
-        const p = all.find(x => x.id === insp.dataset.inspect);
-        if (p) showDrawer(`<strong>${isMasked ? p.masked : p.name}</strong> • ${p.years} • ${p.city}`);
-      }
+      if (insp) openEditModal(insp.dataset.inspect);
     };
 
     document.getElementById("authBtn").onclick = async () => {
       if (currentUser) { await signOut(auth); showDrawer("Signed out."); return; }
       try { await signInWithPopup(auth, provider); }
       catch (err) {
-        if (err.code === "auth/popup-blocked" || err.code === "auth/cancelled-popup-request") {
-          await signInWithRedirect(auth, provider);
-        } else {
-          showDrawer(`<strong>Sign-in error:</strong> ${err.code || err.message}`);
-        }
+        if (err.code === "auth/popup-blocked" || err.code === "auth/cancelled-popup-request") await signInWithRedirect(auth, provider);
+        else showDrawer(`<strong>Sign-in error:</strong> ${err.code || err.message}`);
       }
     };
 
@@ -235,7 +483,7 @@
     });
 
     onSnapshot(query(collection(db, "members"), orderBy("createdAt", "asc")), (snap) => {
-      extraMembers = snap.docs.map(d => d.data());
+      extraMembers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       document.getElementById("statusMeta").textContent = `Sambharam Tree • ${67 + extraMembers.length} loaded • Live Firestore`;
       render();
     }, (err) => {
